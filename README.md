@@ -15,6 +15,17 @@ A static web page that turns drum exercises written in a small text notation int
 - Ships 34 exercises in 7 sections: single and double strokes, rolls, diddle rudiments, flams and drags, accents, grooves (including 3/4 and 6/8) and fills. They are standard rudiments and basic beats, written out for this project.
 - Runs as plain static files with no build step and no dependencies.
 
+## My part
+
+Claude Code wrote most of the code under my direction and review. My part:
+
+- **The notation.** I specified the sticking letters (R and L for the hands, F for the kick foot).
+- **Real patterns only.** I rejected early exercise sets as repetitive: every pattern had to be one a drummer would actually play.
+- **Checked by ear.** Playing the exercises back, I found the accents hard to hear, which led to separate recordings for each stroke strength.
+- **Caught in review.** One pattern had no right-hand part. I also asked for the cowbell to double as a rim click, since many kits have no cowbell.
+
+The repository contains only example exercises and CC0 drum samples.
+
 ## Quick start
 
 From the project folder, start any static file server, for example:
@@ -112,10 +123,6 @@ The page itself (loading and decoding the recordings, starting and stopping play
 - [tests/scheduler.test.js](tests/scheduler.test.js): the fake clock that drives the scheduler, and the timing checks.
 - [exercises/exercises.json](exercises/exercises.json): all 34 exercises, written in the notation.
 - [docs/NOTATION.md](docs/NOTATION.md): the notation, with examples.
-
-## How this was built
-
-I designed and specified this project and evaluated its results. Claude Code wrote most of the code under my direction and review. The repository contains only example exercises and CC0 drum samples.
 
 ## License
 
