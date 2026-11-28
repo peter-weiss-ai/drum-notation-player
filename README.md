@@ -17,12 +17,11 @@ A static web page that turns drum exercises written in a small text notation int
 
 ## My part
 
-Claude Code wrote most of the code under my direction and review. My part:
+I owned this project end to end: the spec, the design calls and the review. Claude Code wrote most of the code under my direction.
 
-- **The notation.** I specified the sticking letters (R and L for the hands, F for the kick foot).
-- **Real patterns only.** I rejected early exercise sets as repetitive: every pattern had to be one a drummer would actually play.
-- **Checked by ear.** Playing the exercises back, I found the accents hard to hear, which led to separate recordings for each stroke strength.
-- **Caught in review.** One pattern had no right-hand part. I also asked for the cowbell to double as a rim click, since many kits have no cowbell.
+- **Designed the notation:** sticking letters, R and L for the hands and F for the kick foot.
+- **Curated the exercises:** I rejected early sets as repetitive; every pattern had to be one a drummer would actually play.
+- **Checked every exercise by ear,** and caught accents that were hard to hear (now separate recordings for each stroke strength) and a pattern missing its right-hand part. I also had the cowbell double as a rim click, since many kits have no cowbell.
 
 The repository contains only example exercises and CC0 drum samples.
 
