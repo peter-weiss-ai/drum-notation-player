@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Drum Notation Player</title>
+<meta name="description" content="Drum practice exercises written in a small text notation, engraved as SVG sheet music and played in the browser with Web Audio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='12' rx='12' ry='5' fill='%23b3362e'/%3E%3Cpath d='M4 12v9c0 3 5 6 12 6s12-3 12-6v-9' fill='none' stroke='%23b3362e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Drum notation player</h1>
+    <p class="sub">Practice exercises written in a small text notation, drawn as sheet music and played in the browser.
+      <a href="https://github.com/peter-weiss-ai/drum-notation-player/blob/main/docs/NOTATION.md">How the notation works</a>
+      &middot; <a href="https://github.com/peter-weiss-ai/drum-notation-player">Source</a></p>
+  </div>
+</header>
+
+<div class="transport" role="region" aria-label="Player">
+  <div class="wrap transport-in">
+    <button type="button" id="main-play" class="main-play">Play</button>
+    <div class="now"><span class="now-label">Selected</span> <span id="now-title"></span></div>
+    <span id="count" class="count" aria-live="polite"></span>
+    <div class="tempo">
+      <label for="tempo">Tempo</label>
+      <button type="button" id="tempo-down" class="step" aria-label="Slower">&minus;</button>
+      <input type="range" id="tempo" min="40" max="200" step="1" value="72">
+      <button type="button" id="tempo-up" class="step" aria-label="Faster">+</button>
+      <input type="number" id="tempo-num" min="40" max="200" step="1" value="72" aria-label="Tempo in beats per minute">
+      <span class="unit">bpm</span>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="count-in" checked> Count-in</label>
+      <label><input type="checkbox" id="click"> Click</label>
+      <label><input type="checkbox" id="loop" checked> Loop</label>
+    </div>
+    <div id="sound-status" class="status" role="status">Press play to load the sounds.</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <nav id="toc" class="toc" aria-label="Sections"></nav>
+
+  <section class="card" id="key">
+    <h2>How to read it</h2>
+    <p><b>R</b> and <b>L</b> are the hands and <b>F</b> is the kick foot, written under the staff. <b>&gt;</b> is an accent.
+      In an exercise with accents, unmarked snare notes are ghost notes and unmarked toms and cymbals play a normal stroke;
+      with no accents, everything is even. Repeat signs mean loop it. Tempo changes start at the next bar line.</p>
+    <div id="legend" class="legend"></div>
+  </section>
+
+  <section class="card" id="try">
+    <h2>Try the notation</h2>
+    <p>Edit the text and the staff redraws as you type. Mistakes show the line and column.
+      <a href="https://github.com/peter-weiss-ai/drum-notation-player/blob/main/docs/NOTATION.md">Notation guide</a>.</p>
+    <textarea id="pad-text" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Notation text"></textarea>
+    <div class="pad-tools">
+      <button type="button" id="pad-play" class="pill">Play</button>
+      <button type="button" id="pad-reset" class="linkish">Reset the example</button>
+    </div>
+    <div id="pad-error" class="pad-error" role="alert" hidden></div>
+    <div id="pad-out" class="staff"></div>
+  </section>
+
+  <div id="sections"></div>
+</main>
+
+<footer class="wrap foot">
+  <p>MIT licence. Snare, tom and hi-hat recordings are CC0; the other sounds are synthesized (see NOTICE in the source).</p>
+</footer>
+
+<script src="js/notation.js"></script>
+<script src="js/engrave.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

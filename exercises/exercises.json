@@ -1,0 +1,170 @@
+{
+  "sections": [
+    {
+      "id": "strokes",
+      "title": "Single and double strokes",
+      "intro": "Warm-ups for a pad or the snare. Pick a tempo where every stroke sounds the same, then raise it a few bpm at a time.",
+      "exercises": [
+        { "id": "singles", "title": "Single strokes", "tempo": 80,
+          "notation": ["R L R L / R L R L / R L R L / R L R L"],
+          "note": "Alternate hands in 16th notes and keep both sticks at the same height." },
+        { "id": "doubles", "title": "Double strokes", "tempo": 80,
+          "notation": ["R R L L / R R L L / R R L L / R R L L"],
+          "note": "Two strokes per hand. Make the second stroke of each pair as loud as the first." },
+        { "id": "single-triplets", "title": "Single-stroke triplets", "tempo": 76,
+          "notation": ["R L R / L R L / R L R / L R L | R> L R / L> R L / R> L R / L> R L"],
+          "note": "Three alternating notes per beat, so the lead hand changes on every beat. Bar 2 accents each beat." },
+        { "id": "double-triplets", "title": "Double strokes in triplets", "tempo": 72,
+          "notation": ["R R L / L R R / L L R / R L L"],
+          "note": "Pairs over a three-note beat: every other beat starts on the second stroke of a pair." },
+        { "id": "ladder", "title": "Subdivision ladder", "tempo": 60,
+          "notation": ["R / R L / R L R / R L R L | R L R L R L / R L R L R L R L / R L R L R L / R L R L"],
+          "note": "Quarters, 8ths, triplets, 16ths, sextuplets and 32nds, then back down. The hands change speed; the beat does not." },
+        { "id": "buzz-roll", "title": "Buzz roll", "tempo": 70,
+          "notation": ["Rz Lz Rz Lz / Rz Lz Rz Lz / Rz Lz Rz Lz / R"],
+          "note": "Press each stroke into the head so it buzzes, and blend the buzzes into one sound. Stop on a single clean stroke." }
+      ]
+    },
+    {
+      "id": "rolls",
+      "title": "Rolls",
+      "intro": "Rolls made of double strokes that resolve to an accented single. The doubles stay at a medium level.",
+      "exercises": [
+        { "id": "five-stroke", "title": "Five-stroke roll", "tempo": 72,
+          "notation": ["R~ R~ L~ L~ / R> / L~ L~ R~ R~ / L>"],
+          "note": "Two doubles, then the accent on the next beat. The second half starts from the left hand." },
+        { "id": "six-stroke", "title": "Six-stroke roll", "tempo": 66,
+          "notation": ["R> L~ L~ R~ R~ L> / R> L~ L~ R~ R~ L> / R> L~ L~ R~ R~ L> / R> L~ L~ R~ R~ L> | L> R~ R~ L~ L~ R> / L> R~ R~ L~ L~ R> / L> R~ R~ L~ L~ R> / L> R~ R~ L~ L~ R>"],
+          "note": "A single, two doubles and a single, with both singles accented. Bar 2 is the mirror image, led by the left." },
+        { "id": "seven-stroke", "title": "Seven-stroke roll", "tempo": 66,
+          "notation": ["L~ L~ R~ R~ L~ L~ / R> / R~ R~ L~ L~ R~ R~ / L>"],
+          "note": "Three doubles as sextuplets lead into an accent on the following beat. The second half starts from the right hand." }
+      ]
+    },
+    {
+      "id": "diddles",
+      "title": "Diddle rudiments",
+      "intro": "A diddle is a double stroke inside a sticking pattern. All of these swap the lead hand from one group to the next, except the paradiddle-diddle.",
+      "exercises": [
+        { "id": "paradiddle", "title": "Paradiddle", "tempo": 80,
+          "notation": ["R> L R R / L> R L L / R> L R R / L> R L L"],
+          "note": "Only the opening stroke of every four is accented; the others stay low. The double at the end hands the lead to the other hand." },
+        { "id": "double-paradiddle", "title": "Double paradiddle", "tempo": 72,
+          "notation": ["R> L R L R R / L> R L R L L / R> L R L R R / L> R L R L L"],
+          "note": "Six notes per group, so one group fills a beat of 16th-note triplets." },
+        { "id": "triple-paradiddle", "title": "Triple paradiddle", "tempo": 72,
+          "notation": ["R> L R L / R L R R / L> R L R / L R L L"],
+          "note": "Eight notes per group: two beats of 16ths each." },
+        { "id": "paradiddle-diddle", "title": "Paradiddle-diddle", "tempo": 72,
+          "notation": ["R> L R R L L / R> L R R L L / R> L R R L L / R> L R R L L | L> R L L R R / L> R L L R R / L> R L L R R / L> R L L R R"],
+          "note": "This one keeps the same lead hand, so bar 1 is right-hand lead and bar 2 left-hand lead." }
+      ]
+    },
+    {
+      "id": "flams",
+      "title": "Flams and drags",
+      "intro": "Grace notes come from the other hand, softly and just before the main stroke. In a flam the two sticks land close together but never at the same moment.",
+      "exercises": [
+        { "id": "flams", "title": "Alternating flams", "tempo": 66,
+          "notation": ["R^ L^ / R^ L^ / R^ L^ / R^ L^"],
+          "note": "Each flam swaps which hand plays the grace note. Keep the grace note quiet." },
+        { "id": "flam-tap", "title": "Flam tap", "tempo": 72,
+          "notation": ["R>^ R L>^ L / R>^ R L>^ L / R>^ R L>^ L / R>^ R L>^ L"],
+          "note": "An accented flam and a soft tap from the same hand. The tap stays low, so that hand is ready to play the next grace note." },
+        { "id": "flam-accent", "title": "Flam accent", "tempo": 72,
+          "notation": ["R>^ L R / L>^ R L / R>^ L R / L>^ R L"],
+          "note": "A flam and two taps as triplets. The lead hand alternates by beat." },
+        { "id": "swiss-triplet", "title": "Swiss army triplet", "tempo": 72,
+          "notation": ["R>^ R L / R>^ R L / R>^ R L / R>^ R L | L>^ L R / L>^ L R / L>^ L R / L>^ L R"],
+          "note": "Flam, tap with the same hand, then one stroke from the other hand. The lead never changes, so bar 2 works the left side." },
+        { "id": "flam-paradiddle", "title": "Flam paradiddle", "tempo": 72,
+          "notation": ["R>^ L R R / L>^ R L L / R>^ L R R / L>^ R L L"],
+          "note": "A paradiddle with a flam on every accent." },
+        { "id": "drags", "title": "Drags", "tempo": 66,
+          "notation": ["R^^ L^^ / R^^ L^^ / R^^ L^^ / R^^ L^^"],
+          "note": "Two light grace strokes from one hand, then the main stroke from the other. Let the grace strokes bounce rather than playing them as two separate strokes." }
+      ]
+    },
+    {
+      "id": "accents",
+      "title": "Accents",
+      "intro": "Accented notes are full strokes and everything else stays low. Only the stick height changes, never the timing.",
+      "exercises": [
+        { "id": "accent-16ths", "title": "Moving accent in 16ths", "tempo": 80, "counts": true,
+          "notation": [
+            "R> L R L / R> L R L / R> L R L / R> L R L | R L> R L / R L> R L / R L> R L / R L> R L",
+            "R L R> L / R L R> L / R L R> L / R L R> L | R L R L> / R L R L> / R L R L> / R L R L>"
+          ],
+          "note": "One bar per note of the beat: the 1, the e, the & and the a." },
+        { "id": "accent-triplets", "title": "Moving accent in triplets", "tempo": 72,
+          "notation": [
+            "R> L R / L> R L / R> L R / L> R L | R L> R / L R> L / R L> R / L R> L",
+            "R L R> / L R L> / R L R> / L R L>"
+          ],
+          "note": "The accent sits on the first note of each triplet, then the second, then the third." },
+        { "id": "accent-sextuplets", "title": "Sextuplets in 6, 3 and 2", "tempo": 60,
+          "notation": [
+            "R> L R L R L / R> L R L R L / R> L R L R L / R> L R L R L | R> L R L> R L / R> L R L> R L / R> L R L> R L / R> L R L> R L",
+            "R> L R> L R> L / R> L R> L R> L / R> L R> L R> L / R> L R> L R> L"
+          ],
+          "note": "The same sextuplets three ways: accents on the quarter notes, on the 8th notes, then on the 8th-note triplets." }
+      ]
+    },
+    {
+      "id": "grooves",
+      "title": "Grooves",
+      "intro": "Basic beats for the whole kit. Count out loud while you play; on the straight grooves the counts are printed under the staff.",
+      "exercises": [
+        { "id": "rock-8ths", "title": "Rock beat, 8th notes", "tempo": 92, "counts": true,
+          "notation": ["hh+bd hh / hh+sn hh / hh+bd hh+bd / hh+sn hh"],
+          "note": "Hi-hat on every 8th, snare on 2 and 4, kick on 1, 3 and the & of 3." },
+        { "id": "rock-16ths", "title": "Rock beat, 16th-note hi-hat", "tempo": 80, "counts": true,
+          "notation": ["hh+bd hh hh hh / hh+sn hh hh hh / hh+bd hh hh hh+bd / hh+sn hh hh hh"],
+          "note": "One hand plays all sixteen hi-hat notes. The kick on the a of 3 pushes into the snare on 4." },
+        { "id": "ghost-groove", "title": "Backbeat with ghost notes", "tempo": 84, "counts": true,
+          "notation": ["hh+bd - hh sn_ / hh+sn> - hh - / hh+bd sn_ hh+bd - / hh+sn> - hh sn_"],
+          "note": "The bracketed snare notes are ghost notes: the left hand barely touches the head between the hi-hat 8ths." },
+        { "id": "shuffle", "title": "Shuffle", "tempo": 92,
+          "notation": ["hh+bd - hh / hh+sn - hh / hh+bd - hh / hh+sn - hh | hh+bd - hh / hh+sn - hh / hh+bd - hh+bd / hh+sn - hh"],
+          "note": "Triplets with the middle note left out give the long-short feel. Bar 2 adds a kick on the last triplet of beat 3." },
+        { "id": "triplet-groove", "title": "Triplet hi-hat groove", "tempo": 66,
+          "notation": ["hh+bd hh hh / hh+sn hh hh / hh+bd hh hh+bd / hh+sn hh hh | hh+bd hh hh / hh+sn hh hh / hh+bd hh hh+bd / hh+sn hh hh+bd"],
+          "note": "Three hi-hat notes per beat, as in a slow blues. The last kick of bar 2 leads back to the top." },
+        { "id": "six-eight", "title": "6/8 groove", "tempo": 56,
+          "notation": [
+            "time: 2/4",
+            "hh+bd hh hh / hh+sn hh hh | hh+bd hh hh+bd / hh+sn hh hh"
+          ],
+          "note": "Written in 2/4 with triplets, which is how this player spells 6/8: the snare lands on the fourth 8th note of the bar." },
+        { "id": "waltz", "title": "Waltz", "tempo": 120, "counts": true,
+          "notation": [
+            "time: 3/4",
+            "hh+bd hh / hh+sn hh / hh+sn hh"
+          ],
+          "note": "Three beats to the bar: kick on 1, snare on 2 and 3." },
+        { "id": "swing-ride", "title": "Swing ride pattern", "tempo": 120,
+          "notation": ["rd / rd+hf - rd / rd / rd+hf - rd | rd / rd+hf - rd / rd / rd+hf - rd+sn"],
+          "note": "The ride plays every beat plus the last triplet of 2 and 4, and the hi-hat foot closes on 2 and 4. Bar 2 adds a snare note under the last ride note." },
+        { "id": "cross-stick-backbeat", "title": "Cross-stick backbeat", "tempo": 76, "counts": true,
+          "notation": ["hh+bd hh / hh+cs hh / hh+bd hh / hh+cs hh"],
+          "note": "A quieter backbeat for ballads: the stick lies across the snare and clicks on the rim on 2 and 4, with the kick on 1 and 3." }
+      ]
+    },
+    {
+      "id": "fills",
+      "title": "Fills",
+      "intro": "Each fill follows a bar of the 8th-note rock beat. The crash at the top of the loop is where the fill lands.",
+      "exercises": [
+        { "id": "fill-16ths", "title": "16ths down the toms", "tempo": 84,
+          "notation": ["cr+bd hh / hh+sn hh / hh+bd hh+bd / hh+sn hh | R L R L / R:t1 L:t1 R:t1 L:t1 / R:t2 L:t2 R:t2 L:t2 / R:ft L:ft R:ft L:ft"],
+          "note": "One beat on each drum: snare, high tom, mid tom, floor tom." },
+        { "id": "fill-triplets", "title": "Triplets down the toms", "tempo": 84,
+          "notation": ["cr+bd hh / hh+sn hh / hh+bd hh+bd / hh+sn hh | R L R / L:t1 R:t1 L:t1 / R:t2 L:t2 R:t2 / L:ft R:ft L:ft"],
+          "note": "Alternating triplets, one beat per drum. The lead changes every beat, so the left hand starts the high tom and the floor tom." },
+        { "id": "fill-sextuplets", "title": "Sextuplets with 8th-note accents", "tempo": 66,
+          "notation": ["cr+bd hh / hh+sn> hh / hh+bd hh+bd / hh+sn> hh | R> L R L> R L / R:t1> L:t1 R:t1 L:t1> R:t1 L:t1 / R:t2> L:t2 R:t2 L:t2> R:t2 L:t2 / R:ft> L:ft R:ft L:ft> R:ft L:ft"],
+          "note": "Six notes per beat with an accent on every third, so the accents mark the 8th notes. One beat per drum." }
+      ]
+    }
+  ]
+}
