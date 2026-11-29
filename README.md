@@ -117,6 +117,8 @@ The page itself (loading and decoding the recordings, starting and stopping play
 
 Designed by me, built with Claude Code. The repository contains only example exercises and CC0 drum samples (see [NOTICE](NOTICE)).
 
+More projects: [github.com/peter-weiss-ai](https://github.com/peter-weiss-ai).
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The recorded sounds are CC0; see [NOTICE](NOTICE).
