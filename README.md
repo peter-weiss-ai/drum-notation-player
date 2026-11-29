@@ -4,7 +4,9 @@ A static web page that turns drum exercises written in a small text notation int
 
 [![tests](https://github.com/peter-weiss-ai/drum-notation-player/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/drum-notation-player/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Node 22 | 24](https://img.shields.io/badge/node-22%20%7C%2024-339933.svg)](.github/workflows/tests.yml)
 
-![The player: the transport bar above three accent exercises, with the tuplet numbers moved clear of the accent marks](docs/player.png)
+**[▶ Try it live](https://peter-weiss-ai.github.io/drum-notation-player/)**: pick an exercise and press Play; it runs in the browser with nothing to install.
+
+[![The player: the transport bar above three accent exercises, with the tuplet numbers moved clear of the accent marks](docs/player.png)](https://peter-weiss-ai.github.io/drum-notation-player/)
 
 ## What it does
 
