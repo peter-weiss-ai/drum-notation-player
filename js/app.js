@@ -15,6 +15,7 @@
   var PAD_KEY = "drum-notation-player:pad";
   var MAX_DECODE_BYTES = 500 * 1024 * 1024;   // the whole file is read into memory to decode its sound
   var MAX_SECONDS = 60;                       // with no A-B loop, the start of the recording is transcribed
+  var MAX_DECODE_MINUTES = 20;                // the whole sound track is decoded before any trimming
   var EDITOR = "(editor)";   // the editor's key among the exercises; exercise ids never contain brackets
   var PAD_DEFAULT = [
     "# Try the notation. Bars split with |, beats with /, notes with spaces.",
@@ -499,6 +500,10 @@
       if (!file) return;
       if (file.size > MAX_DECODE_BYTES) {
         txStatus("This file is over 500 MB, too big to read into memory here. A shorter clip, or the sound alone, will work.", true);
+        return;
+      }
+      if (isFinite(media.duration) && media.duration > MAX_DECODE_MINUTES * 60) {
+        txStatus("This recording is over " + MAX_DECODE_MINUTES + " minutes, too long to read into memory here. A shorter clip of the passage you want will work.", true);
         return;
       }
       var btn = $("#tx-run");

@@ -156,7 +156,7 @@ The page itself (playback, the count-in and note highlight, editor errors, phone
 - Only the snare, toms and hi-hat are recordings. The kick, cymbals, cowbell and cross-stick are synthesized and sound like it. The tests check timing and which sound is chosen, not the audio output.
 - Opening `index.html` straight from disk shows an error instead of the exercises; it needs a web server (see Quick start).
 - The practice view plays what the browser can decode (usually MP4, M4A, MP3 and WAV). The jump from B back to A can run about 16 ms past B, and up to about 250 ms in a background tab.
-- Transcription is a draft: kick, snare and hi-hat only, in 4/4 on a 16th-note grid, measured only on synthetic clips (see [How well transcription works](#how-well-transcription-works)). Files over 500 MB are refused, and without an A-B loop only the first minute is transcribed.
+- Transcription is a draft: kick, snare and hi-hat only, in 4/4 on a 16th-note grid, measured only on synthetic clips (see [How well transcription works](#how-well-transcription-works)). Files over 500 MB or 20 minutes are refused, since the whole sound track is read into memory first, and without an A-B loop only the first minute is transcribed.
 - The skill can't hear anything, so exercises from a lesson are only as good as the description or transcript you give it.
 - A worksheet holds at most 12 exercises, about six one-line exercises per page.
 - Checked only in a Chromium-based browser; Safari and Firefox were not tried.
