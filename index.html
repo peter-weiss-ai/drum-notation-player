@@ -56,7 +56,7 @@
   <section class="card practice" id="practice">
     <h2>Practice with a recording</h2>
     <p>Open a video or audio file of a lesson you're allowed to use. It plays from your computer, in this page; nothing is uploaded.
-      Slow it down, loop a few seconds, and write what you hear in the editor.</p>
+      Slow it down, loop a few seconds, and press Transcribe for a first draft of the notation in the editor, or write what you hear yourself.</p>
     <div class="pick">
       <label class="pill file-pill" for="media-file">Choose a file</label>
       <input type="file" id="media-file" class="file-input" accept="video/*,audio/*">
@@ -81,6 +81,13 @@
           <button type="button" id="ab-clear" class="linkish">Clear</button>
         </div>
       </div>
+      <div class="tx">
+        <button type="button" id="tx-run" class="pill">Transcribe</button>
+        <label><input type="checkbox" id="tx-ab" checked> A&ndash;B only</label>
+        <label class="tx-bpm">Tempo <input type="number" id="tx-bpm" min="40" max="200" step="1" placeholder="auto"> bpm</label>
+        <a id="tx-sheet" class="pill pill-alt" href="worksheet.html?from=editor" hidden>Make a practice sheet</a>
+      </div>
+      <p id="tx-status" class="tx-status" role="status" hidden></p>
       <div id="media-error" class="err" role="alert" hidden></div>
     </div>
   </section>
@@ -113,6 +120,7 @@
 <script src="js/kit.js"></script>
 <script src="js/player.js"></script>
 <script src="js/practice.js"></script>
+<script src="js/transcribe.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

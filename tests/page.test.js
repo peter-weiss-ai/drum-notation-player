@@ -12,7 +12,7 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const pages = {
-  "index.html": { scripts: 6, links: 2, media: true },
+  "index.html": { scripts: 7, links: 2, media: true },
   "worksheet.html": { scripts: 4, links: 3, media: false }
 };
 const html = {};

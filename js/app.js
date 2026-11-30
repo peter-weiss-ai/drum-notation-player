@@ -1,6 +1,6 @@
 /*
  * app.js - the page: loads the exercises, engraves them, and wires the transport.
- * Browser only. Depends on notation.js, engrave.js, kit.js, player.js and practice.js.
+ * Browser only. Depends on notation.js, engrave.js, kit.js, player.js, practice.js and transcribe.js.
  */
 (function () {
   "use strict";
@@ -10,8 +10,11 @@
   var Kit = window.DrumKit;
   var Player = window.DrumPlayer;
   var Practice = window.DrumPractice;
+  var Transcribe = window.DrumTranscribe;
 
   var PAD_KEY = "drum-notation-player:pad";
+  var MAX_DECODE_BYTES = 500 * 1024 * 1024;   // the whole file is read into memory to decode its sound
+  var MAX_SECONDS = 60;                       // with no A-B loop, the start of the recording is transcribed
   var EDITOR = "(editor)";   // the editor's key among the exercises; exercise ids never contain brackets
   var PAD_DEFAULT = [
     "# Try the notation. Bars split with |, beats with /, notes with spaces.",
@@ -370,6 +373,8 @@
     var media = $("#media");
     var loop = { a: null, b: null };
     var url = null;
+    var file = null;
+    var decoded = { file: null, promise: null };
     var speed = 1;
     var watching = false;
 
@@ -408,12 +413,15 @@
     }
 
     $("#media-file").addEventListener("change", function (e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
+      var picked = e.target.files && e.target.files[0];
+      if (!picked) return;
+      file = picked;
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(file);   // a blob: URL for the local file; it never leaves the browser
       loop = { a: null, b: null };
       $("#media-error").hidden = true;
+      $("#tx-sheet").hidden = true;
+      txStatus("");
       $("#media-name").textContent = file.name;
       $("#media-box").hidden = false;
       $("#duo").classList.add("side");
@@ -462,6 +470,85 @@
     $("#set-a").addEventListener("click", function () { loop = Practice.setPoint(loop, "a", media.currentTime, media.duration); showLoop(); });
     $("#set-b").addEventListener("click", function () { loop = Practice.setPoint(loop, "b", media.currentTime, media.duration); showLoop(); });
     $("#ab-clear").addEventListener("click", function () { loop = { a: null, b: null }; showLoop(); });
+    /* ---- transcription: the file's sound, decoded in the browser, to a draft in the editor ---- */
+    function txStatus(text, warn) {
+      var box = $("#tx-status");
+      box.hidden = !text;
+      box.textContent = text;
+      box.classList.toggle("warn", !!warn);
+    }
+    /* Decodes the whole file once, resampled to the transcriber's rate; video files give their sound track. */
+    function decodeFile() {
+      if (decoded.file === file) return decoded.promise;
+      var mine = file;
+      decoded.file = mine;
+      decoded.promise = mine.arrayBuffer().then(function (bytes) {
+        var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!OAC) throw new Error("no Web Audio");
+        var ctx;
+        try { ctx = new OAC(1, 1, Transcribe.RATE); } catch (e) { ctx = new OAC(1, 1, 44100); }
+        return new Promise(function (resolve, reject) {
+          var p = ctx.decodeAudioData(bytes, resolve, reject);   // older Safari has only the callback form
+          if (p && typeof p.then === "function") p.then(resolve, reject);
+        });
+      });
+      decoded.promise.catch(function () { if (decoded.file === mine) decoded.file = null; });
+      return decoded.promise;
+    }
+    function transcribe() {
+      if (!file) return;
+      if (file.size > MAX_DECODE_BYTES) {
+        txStatus("This file is over 500 MB, too big to read into memory here. A shorter clip, or the sound alone, will work.", true);
+        return;
+      }
+      var btn = $("#tx-run");
+      var mine = file;
+      btn.disabled = true;
+      txStatus("Reading the sound...");
+      decodeFile().then(function (buf) {
+        if (file !== mine) return;          // another file was opened meanwhile
+        txStatus("Transcribing...");
+        return new Promise(function (resolve) { setTimeout(resolve, 30); }).then(function () { draft(buf); });
+      }, function () {
+        txStatus("This browser can't read the sound in this file, so it can't be transcribed. An audio file (WAV, MP3, M4A) or an MP4 video usually works.", true);
+      }).then(function () { btn.disabled = false; }, function () {
+        btn.disabled = false;
+        txStatus("Something went wrong while transcribing this file.", true);
+      });
+    }
+    function draft(buf) {
+      var useLoop = $("#tx-ab").checked && loop.a !== null && loop.b !== null;
+      var from = useLoop ? loop.a : 0;
+      var to = useLoop ? Math.min(loop.b, buf.duration) : Math.min(buf.duration, MAX_SECONDS);
+      var rate = buf.sampleRate;
+      var i0 = Math.floor(from * rate);
+      var i1 = Math.min(buf.length, Math.ceil(to * rate));
+      var channels = [];
+      for (var c = 0; c < buf.numberOfChannels; c++) channels.push(buf.getChannelData(c).subarray(i0, i1));
+      var typed = parseFloat($("#tx-bpm").value);
+      var res = i1 - i0 > rate * 0.5 ? Transcribe.transcribe(Transcribe.mixDown(channels), rate, typed >= 40 && typed <= 200 ? { bpm: typed } : {}) : null;
+      var where = Practice.formatTime(from) + " to " + Practice.formatTime(to);
+      if (!res) {
+        txStatus("No clear drum hits from " + where + ". Try a passage where the drums are louder, or a longer one.", true);
+        return;
+      }
+      var pad = $("#pad-text");
+      pad.value = Transcribe.draftText(res, where);
+      pad.style.height = "auto";
+      pad.style.height = Math.min(pad.scrollHeight + 4, 420) + "px";   // show the whole draft
+      updatePad();
+      setTempo(res.bpm);
+      var bpm = Math.round(res.bpm);
+      var sheet = $("#tx-sheet");
+      sheet.href = "worksheet.html?from=editor&bpm=" + bpm;
+      sheet.hidden = false;
+      txStatus("Draft in the editor: " + bpm + " bpm" + (res.tempoGuessed ? " (detected)" : " (from your tempo)") + ", " +
+        (res.truncated ? "the first " : "") + res.bars + " bar" + (res.bars === 1 ? "" : "s") + " from " + where + "; " +
+        res.counts.bd + " kick, " + res.counts.sn + " snare, " + res.counts.hh + " hi-hat. It's a guess from the sound: " +
+        "play it next to the recording and correct it by ear. Wrong tempo? Type it and transcribe again.");
+    }
+    $("#tx-run").addEventListener("click", transcribe);
+
     $("#loopbar").addEventListener("click", function (e) {
       var d = media.duration;
       if (!isFinite(d) || d <= 0) return;

@@ -148,6 +148,19 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .ab-btn:hover { border-color: var(--red); }
 .ab-time { font-variant-numeric: tabular-nums; color: var(--mut); min-width: 3.5em; font-size: 13px; }
 
+.tx { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tx label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.tx input[type="checkbox"] { accent-color: var(--red); }
+.tx-bpm input {
+  width: 4.6em; padding: 3px 4px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); color: var(--ink); font: inherit;
+}
+.pill-alt { background: var(--card); color: var(--ink); text-decoration: none; }
+.pill-alt:hover { border-color: var(--red); color: var(--red); }
+.tx-status { font-size: 13px; color: var(--mut); margin: 8px 0 0; }
+.tx-status.warn { color: var(--red); }
+.tx-status b { color: var(--ink); }
+
 /* sections and exercises */
 .sec { margin: 28px 0 8px; scroll-margin-top: 130px; }
 .sec-head { display: flex; align-items: baseline; gap: 12px; }

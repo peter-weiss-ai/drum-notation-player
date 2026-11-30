@@ -13,6 +13,8 @@ https://creativecommons.org/publicdomain/zero/1.0/
 
 They were trimmed to the attack, shortened with a fade, mixed to mono and encoded as
 AAC (.m4a). CC0 asks for no credit; it is given here so the source is clear.
+eval/samples.json holds 0.2 s excerpts of seven of these files (snare and hi-hat) as
+16-bit PCM, made by eval/make_samples.py, for the transcription tests.
 
 Synthesized sounds
 ------------------
