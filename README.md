@@ -1,18 +1,18 @@
 # Drum notation player
 
-A static web page that turns drum exercises written in a small text notation into SVG sheet music and plays them in the browser.
+A web page for drum practice: it turns exercises written in a small text notation into sheet music and plays them in the browser, from plain files with no server code.
 
 [![tests](https://github.com/peter-weiss-ai/drum-notation-player/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/drum-notation-player/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Node 22 | 24](https://img.shields.io/badge/node-22%20%7C%2024-339933.svg)](.github/workflows/tests.yml)
 
 **[▶ Try it live](https://peter-weiss-ai.github.io/drum-notation-player/)**: pick an exercise and press Play; it runs in the browser with nothing to install.
 
-[![The player: the transport bar above three accent exercises, with the tuplet numbers moved clear of the accent marks](docs/player.png)](https://peter-weiss-ai.github.io/drum-notation-player/)
+[![The player: play, tempo, count-in, click and loop controls above three accent exercises, with sticking and counts under the notes and the triplet and sextuplet numbers moved clear of the accent marks](docs/player.png)](https://peter-weiss-ai.github.io/drum-notation-player/)
 
 ## What it does
 
 - Reads exercises written as text, such as `R> L R R / L> R L L / R:t1 L:t1 R:ft L:ft / hh+sn hh+bd` (one bar of 4/4), and draws them on a five-line percussion staff: beams, 8th and 16th-note triplets, sextuplets, 32nds, rests, accents, ghost notes, flams, drags, buzz strokes, sticking and counts.
-- Plays them with Web Audio. Snare, toms and hi-hat are CC0 recordings at several stroke strengths, with two takes per level on the snare and toms, picked at random for each stroke; kick, cymbals and the click are synthesized. Accents, ghosts and medium strokes change both the level and the recording used.
-- Has a transport with tempo (40 to 200 bpm, applied at the next bar line), a one-bar count-in, a metronome click and looping, and highlights each note on the staff as it sounds.
+- Plays them with Web Audio. Snare, toms and hi-hat are CC0 (public domain) recordings at several stroke strengths, with two takes per level on the snare and toms, picked at random for each stroke; kick, cymbals and the click are synthesized. Accents, ghosts and medium strokes change both the level and the recording used.
+- Has playback controls for tempo (40 to 200 bpm, applied at the next bar line), a one-bar count-in, a metronome click and looping, and highlights each note on the staff as it sounds.
 - Includes a live editor that redraws as you type and points at the line and column of any mistake.
 - Ships 34 exercises in 7 sections: single and double strokes, rolls, diddle rudiments, flams and drags, accents, grooves (including 3/4 and 6/8) and fills. They are standard rudiments and basic beats, written out for this project.
 - Runs as plain static files with no build step and no dependencies.
