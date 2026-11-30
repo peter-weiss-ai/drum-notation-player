@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Drum Practice Worksheet</title>
+<meta name="description" content="A printable drum practice worksheet: each exercise as sheet music with sticking, counts and a tempo target.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='12' rx='12' ry='5' fill='%23b3362e'/%3E%3Cpath d='M4 12v9c0 3 5 6 12 6s12-3 12-6v-9' fill='none' stroke='%23b3362e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/worksheet.css">
+</head>
+<body class="ws-page">
+<div class="ws-bar noprint">
+  <div class="ws-bar-in">
+    <a href="./">Back to the player</a>
+    <button type="button" id="print" class="pill">Print</button>
+    <span class="ws-hint">Click the title to change it before printing.</span>
+  </div>
+</div>
+
+<main class="ws">
+  <header class="ws-head">
+    <h1 id="ws-title" contenteditable="true" spellcheck="false">Practice worksheet</h1>
+    <p id="ws-intro" class="ws-intro" hidden></p>
+    <p class="ws-key">R and L are the hands, F is the kick foot, &gt; is an accent and a note in brackets is a ghost note.
+      Start slow, play each exercise until it feels easy, then move up a few bpm. Write today's best tempo in the blank.</p>
+  </header>
+  <div id="ws-items"></div>
+  <div id="ws-error" class="pad-error" role="alert" hidden></div>
+</main>
+
+<script src="js/notation.js"></script>
+<script src="js/engrave.js"></script>
+<script src="js/worksheet.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>

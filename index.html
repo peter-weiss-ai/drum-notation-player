@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
 <title>Drum Notation Player</title>
 <meta name="description" content="Drum practice exercises written in a small text notation, engraved as SVG sheet music and played in the browser with Web Audio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='12' rx='12' ry='5' fill='%23b3362e'/%3E%3Cpath d='M4 12v9c0 3 5 6 12 6s12-3 12-6v-9' fill='none' stroke='%23b3362e' stroke-width='3'/%3E%3C/svg%3E">
@@ -52,6 +52,39 @@
     <div id="legend" class="legend"></div>
   </section>
 
+  <div id="duo" class="duo">
+  <section class="card practice" id="practice">
+    <h2>Practice with a recording</h2>
+    <p>Open a video or audio file of a lesson you're allowed to use. It plays from your computer, in this page; nothing is uploaded.
+      Slow it down, loop a few seconds, and write what you hear in the editor.</p>
+    <div class="pick">
+      <label class="pill file-pill" for="media-file">Choose a file</label>
+      <input type="file" id="media-file" class="file-input" accept="video/*,audio/*">
+      <span id="media-name" class="media-name"></span>
+    </div>
+    <div id="media-box" class="media-box" hidden>
+      <video id="media" controls playsinline preload="metadata"></video>
+      <div id="loopbar" class="loopbar" aria-hidden="true"><div id="loop-region" class="loop-region" hidden></div><div id="loop-head" class="loop-head"></div></div>
+      <div class="media-tools">
+        <button type="button" id="media-play" class="pill">Play</button>
+        <div class="speed">
+          <label for="speed">Speed</label>
+          <button type="button" id="speed-down" class="step" aria-label="Slower">&minus;</button>
+          <input type="range" id="speed" min="50" max="100" step="5" value="100">
+          <button type="button" id="speed-up" class="step" aria-label="Faster">+</button>
+          <output id="speed-out" for="speed">100%</output>
+        </div>
+        <div class="ab">
+          <button type="button" id="set-a" class="ab-btn">Set A</button> <span id="a-time" class="ab-time">-</span>
+          <button type="button" id="set-b" class="ab-btn">Set B</button> <span id="b-time" class="ab-time">-</span>
+          <label><input type="checkbox" id="ab-loop" checked> Loop A&ndash;B</label>
+          <button type="button" id="ab-clear" class="linkish">Clear</button>
+        </div>
+      </div>
+      <div id="media-error" class="err" role="alert" hidden></div>
+    </div>
+  </section>
+
   <section class="card" id="try">
     <h2>Try the notation</h2>
     <p>Edit the text and the staff redraws as you type. Mistakes show the line and column.
@@ -60,10 +93,13 @@
     <div class="pad-tools">
       <button type="button" id="pad-play" class="pill">Play</button>
       <button type="button" id="pad-reset" class="linkish">Reset the example</button>
+      <a id="pad-sheet" class="linkish" href="worksheet.html?from=editor">Print as a worksheet</a>
     </div>
     <div id="pad-error" class="pad-error" role="alert" hidden></div>
     <div id="pad-out" class="staff"></div>
+    <p class="pad-hint">For a worksheet of several exercises, start each one with a line such as <code>## Ghost notes (84 bpm)</code>.</p>
   </section>
+  </div>
 
   <div id="sections"></div>
 </main>
@@ -76,6 +112,7 @@
 <script src="js/engrave.js"></script>
 <script src="js/kit.js"></script>
 <script src="js/player.js"></script>
+<script src="js/practice.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

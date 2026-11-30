@@ -1,0 +1,42 @@
+/* worksheet.css - the printable worksheet page (worksheet.html), on top of style.css */
+
+.ws-bar { border-bottom: 1px solid var(--line); background: var(--bg); }
+.ws-bar-in {
+  max-width: 760px; margin: 0 auto; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 14px;
+}
+.ws-hint { color: var(--mut); font-size: 13px; }
+
+.ws { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+.ws-head h1 { font-size: 26px; margin: 0 0 6px; padding: 2px 4px; margin-left: -4px; border-radius: 6px; }
+.ws-head h1:hover, .ws-head h1:focus { outline: 1px dashed var(--line); outline-offset: 0; }
+.ws-intro { margin: 0 0 6px; }
+.ws-key { margin: 0 0 14px; color: var(--mut); font-size: 13px; }
+
+.ws-item { border-top: 1px solid var(--line); padding: 10px 0 8px; break-inside: avoid; page-break-inside: avoid; }
+.ws-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ws-n {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg);
+  font: 700 12px/22px -apple-system, "Segoe UI", sans-serif; text-align: center; align-self: center;
+}
+.ws-item-title { flex: 1 1 auto; font-size: 16px; margin: 0; min-width: 0; }
+.ws-tempo { font: italic 13px Georgia, serif; color: var(--mut); white-space: nowrap; }
+.ws-note { color: var(--mut); font-size: 13px; margin: 2px 0 0; max-width: 85ch; }
+
+@media print {
+  @page { margin: 12mm; }
+  /* black on white whatever the screen theme; these selectors match the dark theme's specificity */
+  :root:not([data-theme="light"]), :root[data-theme="light"] {
+    --bg: #fff; --card: #fff; --ink: #000; --mut: #444; --red: #000; --line: #bbb; --chip: #eee;
+    color-scheme: light;
+  }
+  body { font-size: 12px; background: #fff; }
+  .noprint { display: none !important; }
+  .ws { max-width: none; padding: 0; }
+  .ws-head h1 { font-size: 20px; outline: none; }
+  .ws-key { font-size: 11px; margin-bottom: 8px; }
+  .ws-item { padding: 6px 0 4px; }
+  .ws-n { background: none; color: #000; border: 1px solid #000; }
+  .staff-row { overflow: visible; }
+  svg.staff .sl { opacity: .7; }
+}

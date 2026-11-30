@@ -1,0 +1,18 @@
+{
+  "title": "Ghost notes in a groove",
+  "intro": "From a plain 8th-note beat to a two-bar groove with ghost notes. Play each one with a click before moving on.",
+  "exercises": [
+    { "title": "Accents and ghost notes, hands only", "tempo": 80,
+      "notation": ["R> L R L / L> R L R / R> L R L / L> R L R"],
+      "note": "Accents from high, the other strokes from just above the head. Unmarked snare notes in an accented exercise are ghost notes." },
+    { "title": "The groove, 8th notes", "tempo": 84,
+      "notation": ["hh+bd hh / hh+sn hh / hh+bd hh+bd / hh+sn hh"],
+      "note": "Hi-hat on every 8th, snare on 2 and 4, kick on 1, 3 and the & of 3." },
+    { "title": "One ghost note on the e of 2", "tempo": 76,
+      "notation": ["hh+bd hh / (hh+sn sn_) hh / hh+bd hh+bd / hh+sn hh"],
+      "note": "The ghost note comes right after the backbeat, with the same hand. Keep it quiet." },
+    { "title": "Two bars with ghost notes", "tempo": 72,
+      "notation": ["hh+bd hh / (hh+sn sn_) hh / hh+bd hh+bd / hh+sn (hh sn_) | hh+bd hh / (hh+sn sn_) hh / hh+bd (hh sn_) / hh+sn hh"],
+      "note": "Bar 1 adds a ghost note on the a of 4 that leads into bar 2; bar 2 moves it to the a of 3." }
+  ]
+}

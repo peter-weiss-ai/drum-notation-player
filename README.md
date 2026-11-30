@@ -15,7 +15,16 @@ A web page for drum practice: it turns exercises written in a small text notatio
 - Has playback controls for tempo (40 to 200 bpm, applied at the next bar line), a one-bar count-in, a metronome click and looping, and highlights each note on the staff as it sounds.
 - Includes a live editor that redraws as you type and points at the line and column of any mistake.
 - Ships 34 exercises in 7 sections: single and double strokes, rolls, diddle rudiments, flams and drags, accents, grooves (including 3/4 and 6/8) and fills. They are standard rudiments and basic beats, written out for this project.
+- Has a practice view for a lesson recording on your own computer, printable worksheets, and a Claude Code skill that writes exercises from a description (see [Practice, worksheets and the skill](#practice-worksheets-and-the-skill)).
 - Runs as plain static files with no build step and no dependencies.
+
+## Practice, worksheets and the skill
+
+[![The practice view: a recording opened from the computer at 75% speed with an A-B loop from 0:05.7 to 0:08.5 shaded on the loop bar, beside the editor with a groove written from it](docs/practice.png)](https://peter-weiss-ai.github.io/drum-notation-player/)
+
+- **Practice view.** Choose a video or audio file of a lesson you have the rights to use. It plays in the page from your computer (nothing is uploaded) at 50% to 100% speed, with the pitch kept by the browser, and Set A and Set B loop a short passage. Once a file is open, the editor sits beside it, so you can write what you hear and play it back against the recording. The demo above uses a drum pattern synthesized for it, not a real recording.
+- **Worksheets.** `worksheet.html` lays exercises out for printing: a title you can edit, then each exercise with its staff, sticking, counts, a short tip, and a start and goal tempo with a blank for today's best. Open it from a section's "Worksheet" link, from "Print as a worksheet" under the editor (lines such as `## Ghost notes (84 bpm)` split the editor's text into separate exercises), or as `worksheet.html?set=<name>` for a file in `worksheets/`. About six one-line exercises fit on a page; [worksheets/example.json](worksheets/example.json) is a sample.
+- **Claude Code skill.** [skill/SKILL.md](skill/SKILL.md) turns an idea in plain words ("a two-bar groove with ghost notes on the e of 2"), or a transcript or description of a lesson that you paste, into exercises in this notation. It saves them to `worksheets/<name>.json`, checks them with the page's own parser (`skill/check.js`, which runs under Node or the JavaScriptCore shell in macOS), and opens the worksheet only once the check passes. Claude doesn't watch or listen to the video: it works from what you tell it, and you check the result by ear in the practice view. Files in `worksheets/` other than the example are ignored by git, so lesson material stays on your computer. To use it, from the project folder: `mkdir -p .claude/skills/drum-worksheet && cp skill/SKILL.md .claude/skills/drum-worksheet/`, then start Claude Code there.
 
 ## Quick start
 
@@ -56,11 +65,12 @@ The parser splits every line of text at bar lines (`|`), beat lines (`/`) and sp
 - **A 150 ms look-ahead, and tempo fixed per bar.** 150 ms leaves room for a late timer plus the 72 ms a drag's grace strokes start early; with 100 ms, 1,537 of the 4,000 drags in the jittery-timer test below would start late. A tempo change applies from the first bar line the scheduler has not reached, so a bar never changes speed halfway. The trade-off: a change made within about 150 ms of a bar line lands one bar later. The tests cover both cases.
 - **Context decides unmarked dynamics.** In an exercise with accents, unmarked snare notes play as ghost notes and toms and cymbals as normal strokes; with no accents everything is even. This keeps the notation short and matches how such exercises are usually written, but it is a rule the reader has to know (`~` marks a medium stroke when the default is wrong).
 - **Only sounds with a confirmed licence are shipped.** The snare, tom and hi-hat recordings are CC0 (see [NOTICE](NOTICE)). Everything else is synthesized, and every voice falls back to its synthesized version if the recordings can't load. The kick is less realistic as a result.
-- **The page loads nothing from other hosts.** A Content-Security-Policy in `index.html` allows scripts, styles and fetches only from the page's own origin, and text from the exercises and the editor reaches the page only as text or escaped SVG. A GitHub Pages site shares its origin and storage with every other Pages site on the same account, so the page carries no third-party code. The cost: adding a CDN library or a web font later means editing the policy too.
+- **The page loads nothing from other hosts.** A Content-Security-Policy in `index.html` and `worksheet.html` allows scripts, styles and fetches only from the page's own origin, and text from the exercises, the editor and worksheet files reaches the page only as text or escaped SVG. The one addition is `media-src blob:` on the player page, which lets the practice view play the file you choose from memory; a `blob:` address can't name another host. A GitHub Pages site shares its origin and storage with every other Pages site on the same account, so the page carries no third-party code. The cost: adding a CDN library or a web font later means editing the policy too.
+- **The practice view only plays your own files.** It takes a file from your computer and fetches no media from anywhere, so there is nothing to download from or scrape, and no account or upload. The trade-off: you need a copy of the lesson on your computer.
 
 ## How I know it works
 
-46 tests in `tests/` cover the parser, the engraver, the scheduler, the kit, and the page's security policy and CI settings. They use Node's built-in test runner, which is what CI runs on Node 22 and 24 (see [.github/workflows/tests.yml](.github/workflows/tests.yml)):
+60 tests in `tests/` cover the parser, the engraver, the scheduler, the kit, the practice view's speed and loop rules, worksheets and the skill's checks, and the pages' security policy and CI settings. They use Node's built-in test runner, which is what CI runs on Node 22 and 24 (see [.github/workflows/tests.yml](.github/workflows/tests.yml)):
 
 ```
 node --test tests/*.test.js
@@ -78,11 +88,14 @@ Selected lines of that output:
 ok 3 - tuplet numbers sit at least 8 px from accent marks (105 numbers, 16 moved off an accent, closest 11.5 px)
 ok 20 - every exercise line sums to whole bars on the 1/24-beat grid (34 exercises, 37 lines)
 ok 25 - malformed notation gives a clear error naming the line and column
-ok 29 - the page's Content-Security-Policy allows only its own files
-ok 38 - a tempo change inside the look-ahead window waits for the bar after
-ok 46 - a drag's first grace stroke is queued before it sounds, even with a timer up to 40 ms late (4000 drags, 0 late; 1537 late with a 100 ms look-ahead)
-# tests 46
-# pass 46
+ok 29 - each page's Content-Security-Policy allows only its own files (and, for the practice view, a file the user opens)
+ok 37 - at half speed with a frame every 16 ms, a 2.5 s loop overshoots B by at most one frame (11 loops in 60 s)
+ok 45 - a tempo change inside the look-ahead window waits for the bar after
+ok 53 - a drag's first grace stroke is queued before it sounds, even with a timer up to 40 ms late (4000 drags, 0 late; 1537 late with a 100 ms look-ahead)
+ok 58 - one staff size fits the widest line on the paper (every exercise section, the example and a long line)
+ok 60 - the skill's example worksheet passes the same checks, and the skill runs the checker before opening
+# tests 60
+# pass 60
 # fail 0
 ```
 
@@ -92,9 +105,11 @@ What the tests check:
 - **Engraving:** every exercise produces well-formed SVG with no `NaN`, `undefined` or `Infinity`; every sounding note is drawn exactly once; every tuplet the parser finds is drawn, and none is within 8 px of an accent; beams, flags, ghost brackets, grace notes, buzz marks, counts, repeat signs and label escaping.
 - **Scheduling:** with a fake clock ticking every 25 ms, the expected number of strokes arrive in the expected window with and without the count-in, none queued after its time or earlier than the look-ahead; looping, click, swing, stop, tempo changes at the next bar line, and a full pass of every exercise ending on time. A seeded, jittery clock plays ten simulated minutes of drags and checks that every first grace stroke is queued before it has to sound.
 - **Kit:** layer and round-robin choice by velocity, every voice sounding with no recordings loaded, grace-note and buzz timing, `stopAll()`, and loading with failed and successful fetches (using a fake Web Audio context).
-- **Page and CI:** `index.html` sets a Content-Security-Policy that allows only the page's own origin (plus the inline favicon) and comes before the first script or stylesheet; the page has no inline scripts, styles or event handlers; the workflow has a read-only token, does not leave it in the checkout, and has a time limit.
+- **Practice view:** speed stays from 50% to 100% on 5% steps; loop points stay inside the recording, B before A swaps them, and no loop is shorter than 0.2 s whatever order they are set in; playback jumps back to A at B only while looping is on; a simulated minute at half speed overshoots B by at most one frame.
+- **Worksheets and the skill:** the example worksheet and every section of the exercises pass the checks; 15 malformed worksheet files are each refused with a reason, and a notation mistake names the exercise, line and column; items are numbered with start and goal tempos; one staff size fits the widest line on the paper; the editor's text splits at `##` headings; the JSON example in `skill/SKILL.md` passes the same checks and the skill runs the checker before it opens a worksheet.
+- **Pages and CI:** `index.html` and `worksheet.html` set a Content-Security-Policy that allows only the page's own origin (plus the inline favicon, and on the player page `blob:` media for the practice view) and comes before the first script or stylesheet; the pages have no inline scripts, styles or event handlers; the workflow has a read-only token, does not leave it in the checkout, and has a time limit.
 
-The page itself (loading and decoding the recordings, starting and stopping playback, the count-in and note highlight, editor errors, phone width, dark mode) was checked in a Chromium-based browser, not by an automated test.
+The page itself (loading and decoding the recordings, starting and stopping playback, the count-in and note highlight, editor errors, phone width, dark mode) was checked in a Chromium-based browser, not by an automated test. For the practice view and worksheets, opening a file, the speed and A-B controls, and printing (the example worksheet prints on one page) were checked in headless Chrome with a generated test file; the loop timing itself is covered only by the simulated test above.
 
 ## Limits
 
@@ -104,6 +119,9 @@ The page itself (loading and decoding the recordings, starting and stopping play
 - The note highlight uses `requestAnimationFrame`, which browsers pause in background tabs. The sound keeps going.
 - Only the snare, toms and hi-hat are recordings. The kick, cymbals, cowbell and cross-stick are synthesized and sound like it. The tests check timing and which sound is chosen, not the audio output.
 - Opening `index.html` straight from disk shows an error instead of the exercises; it needs a web server (see Quick start).
+- The practice view plays what the browser can decode (usually MP4, M4A, MP3 and WAV). The jump from B back to A is checked once per frame, so it can run about 16 ms past B, and up to about 250 ms in a background tab, where the browser slows the checks.
+- The skill can't hear anything: exercises from a lesson are only as good as the description or transcript you give it, so check them against the recording.
+- A worksheet holds at most 12 exercises; more than about six one-line exercises run onto a second page. The editor plays all its text as one exercise, so a `time:` setting for a later `##` exercise shows an error there, though the worksheet prints it.
 - Checked only in a Chromium-based browser; Safari and Firefox were not tried.
 
 ## Where to look first
@@ -112,6 +130,8 @@ The page itself (loading and decoding the recordings, starting and stopping play
 - [js/engrave.js](js/engrave.js): the SVG engraver; `layoutLines` holds the tuplet-number placement.
 - [js/player.js](js/player.js): `createScheduler`, the look-ahead scheduler with count-in, loop and per-bar tempo.
 - [tests/scheduler.test.js](tests/scheduler.test.js): the fake clock that drives the scheduler, and the timing checks.
+- [js/practice.js](js/practice.js) and [js/worksheet.js](js/worksheet.js): the practice view's speed and loop rules, and the worksheet layout and checks.
+- [skill/SKILL.md](skill/SKILL.md): the Claude Code skill that writes worksheets from a description.
 - [exercises/exercises.json](exercises/exercises.json): all 34 exercises, written in the notation.
 - [docs/NOTATION.md](docs/NOTATION.md): the notation, with examples.
 

@@ -8,3 +8,9 @@ Thumbs.db
 # Local tooling (this project has no build step and no npm dependencies)
 node_modules/
 *.log
+.claude/
+
+# Worksheets you make (for example with the Claude Code skill) stay on your computer;
+# only the example is part of the project.
+worksheets/*
+!worksheets/example.json

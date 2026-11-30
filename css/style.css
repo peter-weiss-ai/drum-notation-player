@@ -118,9 +118,40 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .err-msg { color: var(--red); font-weight: 600; font-size: 14px; }
 .err-where { margin: 6px 0 0; font-size: 13px; overflow-x: auto; }
 
+.pad-hint { color: var(--mut); font-size: 12.5px; margin: 6px 0 0; }
+.pad-hint code { color: var(--ink); }
+
+/* practice with a recording; side by side with the editor once a file is open */
+.duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; align-items: start; }
+@media (min-width: 900px) {
+  .duo.side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .duo.side #try .staff-row { --zoom: 1; }
+}
+.pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: relative; }
+.file-pill { display: inline-block; }
+.file-input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+.pick:focus-within .file-pill { outline: 2px solid var(--red); outline-offset: 2px; }
+.media-name { font-size: 13px; color: var(--mut); min-width: 0; overflow-wrap: anywhere; }
+.media-box { margin-top: 10px; }
+.media-box video { display: block; width: 100%; max-height: 52vh; background: #000; border-radius: 8px; }
+.media-box.audio-only video { height: 54px; background: none; }
+.loopbar { position: relative; height: 14px; margin: 8px 0 4px; border-radius: 4px; background: var(--chip); border: 1px solid var(--line); cursor: pointer; }
+.loop-region { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--red) 30%, transparent); border-left: 2px solid var(--red); border-right: 2px solid var(--red); }
+.loop-head { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); left: 0; }
+.media-tools { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px; margin-top: 6px; }
+.speed, .ab { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.speed input[type="range"] { width: 110px; accent-color: var(--red); }
+.speed output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+.ab label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.ab input { accent-color: var(--red); }
+.ab-btn { padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 13px; }
+.ab-btn:hover { border-color: var(--red); }
+.ab-time { font-variant-numeric: tabular-nums; color: var(--mut); min-width: 3.5em; font-size: 13px; }
+
 /* sections and exercises */
 .sec { margin: 28px 0 8px; scroll-margin-top: 130px; }
-.sec > h2 { font-size: 23px; margin: 0 0 4px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; }
+.sec-head h2 { font-size: 23px; margin: 0 0 4px; }
 .intro { color: var(--mut); margin: 0 0 12px; max-width: 75ch; }
 .ex-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .ex { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px 8px; min-width: 0; scroll-margin-top: 130px; }

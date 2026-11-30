@@ -1,6 +1,6 @@
 /*
  * app.js - the page: loads the exercises, engraves them, and wires the transport.
- * Browser only. Depends on notation.js, engrave.js, kit.js and player.js.
+ * Browser only. Depends on notation.js, engrave.js, kit.js, player.js and practice.js.
  */
 (function () {
   "use strict";
@@ -9,6 +9,7 @@
   var Engrave = window.DrumEngrave;
   var Kit = window.DrumKit;
   var Player = window.DrumPlayer;
+  var Practice = window.DrumPractice;
 
   var PAD_KEY = "drum-notation-player:pad";
   var EDITOR = "(editor)";   // the editor's key among the exercises; exercise ids never contain brackets
@@ -252,7 +253,13 @@
     data.sections.forEach(function (s) {
       var sec = el("section", "sec");
       sec.id = "sec-" + s.id;
-      sec.appendChild(el("h2", null, s.title));
+      var head = el("div", "sec-head");
+      head.appendChild(el("h2", null, s.title));
+      var sheet = el("a", "linkish", "Worksheet");
+      sheet.href = "worksheet.html?section=" + encodeURIComponent(s.id);
+      sheet.setAttribute("aria-label", "Printable worksheet: " + s.title);
+      head.appendChild(sheet);
+      sec.appendChild(head);
       if (s.intro) sec.appendChild(el("p", "intro", s.intro));
       var grid = el("div", "ex-grid");
       s.exercises.forEach(function (ex) { grid.appendChild(exerciseCard(ex)); });
@@ -337,6 +344,7 @@
     state.bpm = b;
     range.value = String(b);
     $("#tempo-num").value = String(b);
+    $("#pad-sheet").href = "worksheet.html?from=editor&bpm=" + b;
     if (state.player) state.player.setTempo(b);
   }
 
@@ -357,6 +365,113 @@
     setTempo(state.bpm);
   }
 
+  /* ---- practice with a recording: a file from the user's computer, slowed down and looped ---- */
+  function setupPractice() {
+    var media = $("#media");
+    var loop = { a: null, b: null };
+    var url = null;
+    var speed = 1;
+    var watching = false;
+
+    function showLoop() {
+      $("#a-time").textContent = Practice.formatTime(loop.a);
+      $("#b-time").textContent = Practice.formatTime(loop.b);
+      var r = Practice.loopRegion(loop, media.duration);
+      var region = $("#loop-region");
+      region.hidden = !r;
+      if (r) {
+        region.style.left = r.left + "%";
+        region.style.width = r.width + "%";
+      }
+    }
+    function showHead() {
+      var d = media.duration;
+      $("#loop-head").style.left = (isFinite(d) && d > 0 ? Math.min(100, media.currentTime / d * 100) : 0) + "%";
+    }
+    function setSpeed(v) {
+      speed = Practice.clampSpeed(v);
+      media.defaultPlaybackRate = speed;   // kept when a new file loads
+      media.playbackRate = speed;          // pitch stays put: browsers preserve it by default
+      $("#speed").value = String(Math.round(speed * 100));
+      $("#speed-out").textContent = Practice.speedLabel(speed);
+    }
+    /* back to A at B; runs every frame while playing, and on timeupdate for when frames pause in a background tab */
+    function check() {
+      var to = Practice.loopTarget(loop, media.currentTime, $("#ab-loop").checked);
+      if (to !== null) media.currentTime = to;
+      showHead();
+    }
+    function watch() {
+      if (media.paused) { watching = false; return; }
+      check();
+      requestAnimationFrame(watch);
+    }
+
+    $("#media-file").addEventListener("change", function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(file);   // a blob: URL for the local file; it never leaves the browser
+      loop = { a: null, b: null };
+      $("#media-error").hidden = true;
+      $("#media-name").textContent = file.name;
+      $("#media-box").hidden = false;
+      $("#duo").classList.add("side");
+      media.src = url;
+      setSpeed(speed);
+      showLoop();
+    });
+    media.addEventListener("loadedmetadata", function () {
+      $("#media-box").classList.toggle("audio-only", !media.videoWidth);
+      media.playbackRate = speed;
+      showLoop();
+      showHead();
+    });
+    media.addEventListener("error", function () {
+      if (!media.getAttribute("src")) return;
+      var box = $("#media-error");
+      box.hidden = false;
+      box.textContent = "This browser can't play that file. Try an MP4, M4A, MP3 or WAV.";
+    });
+    function showPlaying() {
+      var b = $("#media-play");
+      b.textContent = media.paused ? "Play" : "Pause";
+      b.classList.toggle("on", !media.paused);
+    }
+    media.addEventListener("play", function () {
+      showPlaying();
+      if (!watching) { watching = true; requestAnimationFrame(watch); }
+    });
+    media.addEventListener("pause", showPlaying);
+    $("#media-play").addEventListener("click", function () {
+      if (!media.paused) { media.pause(); return; }
+      var from = Practice.playFrom(loop, media.currentTime, $("#ab-loop").checked);
+      if (from !== media.currentTime) media.currentTime = from;
+      media.play();
+    });
+    media.addEventListener("timeupdate", check);
+    media.addEventListener("seeked", showHead);
+    media.addEventListener("ended", function () {
+      var to = Practice.loopTarget(loop, media.duration, $("#ab-loop").checked);
+      if (to !== null) { media.currentTime = to; media.play(); }
+    });
+
+    $("#speed").addEventListener("input", function (e) { setSpeed(e.target.value / 100); });
+    $("#speed-down").addEventListener("click", function () { setSpeed(speed - Practice.SPEED_STEP); });
+    $("#speed-up").addEventListener("click", function () { setSpeed(speed + Practice.SPEED_STEP); });
+    $("#set-a").addEventListener("click", function () { loop = Practice.setPoint(loop, "a", media.currentTime, media.duration); showLoop(); });
+    $("#set-b").addEventListener("click", function () { loop = Practice.setPoint(loop, "b", media.currentTime, media.duration); showLoop(); });
+    $("#ab-clear").addEventListener("click", function () { loop = { a: null, b: null }; showLoop(); });
+    $("#loopbar").addEventListener("click", function (e) {
+      var d = media.duration;
+      if (!isFinite(d) || d <= 0) return;
+      var r = e.currentTarget.getBoundingClientRect();
+      media.currentTime = Practice.clampTime((e.clientX - r.left) / r.width * d, d);
+      showHead();
+    });
+    setSpeed(1);
+  }
+
   function showLoadError(message) {
     var box = el("div", "load-error");
     box.appendChild(el("p", null, message));
@@ -371,6 +486,7 @@
   function init() {
     setupTransport();
     setupPad();
+    setupPractice();
     buildLegend();
     requestAnimationFrame(frame);
     var controller = typeof AbortController === "function" ? new AbortController() : null;
