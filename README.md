@@ -4,9 +4,7 @@ A web page for drum practice: it turns exercises written in a small text notatio
 
 [![tests](https://github.com/peter-weiss-ai/drum-notation-player/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/drum-notation-player/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Node 22 | 24](https://img.shields.io/badge/node-22%20%7C%2024-339933.svg)](.github/workflows/tests.yml)
 
-**[▶ Try it live](https://peter-weiss-ai.github.io/drum-notation-player/)**: open a recording and press Transcribe, or type notation and press Play. It runs in the browser with nothing to install.
-
-[![The page in use: a recording is opened and transcribed into notation, the draft is played back with each note lit as it sounds, one click makes a printable practice sheet, and notation typed by hand is drawn as you type, with a mistake shown by line and column](docs/demo.gif)](https://peter-weiss-ai.github.io/drum-notation-player/)
+![The page in use: a recording is opened and transcribed into notation, the draft is played back with each note lit as it sounds, one click makes a printable practice sheet, and notation typed by hand is drawn as you type, with a mistake shown by line and column](docs/demo.gif)
 
 The real page, captured in headless Chrome; the playback highlight was stepped through by script, since a headless browser plays no sound. The groove was rendered from the project's own drum samples, not a lesson recording.
 

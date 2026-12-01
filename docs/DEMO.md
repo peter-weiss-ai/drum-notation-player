@@ -3,7 +3,7 @@
 A recording turned into notation and a printable practice sheet, then notation typed by hand. Everything here is the
 real page. The groove was rendered from the project's own drum samples, not taken from a lesson recording.
 
-[![The page in use: a recording is opened and transcribed into notation, the draft is played back with each note lit as it sounds, one click makes a printable practice sheet, and notation typed by hand is drawn as you type, with a mistake shown by line and column](demo.gif)](https://peter-weiss-ai.github.io/drum-notation-player/)
+![The page in use: a recording is opened and transcribed into notation, the draft is played back with each note lit as it sounds, one click makes a printable practice sheet, and notation typed by hand is drawn as you type, with a mistake shown by line and column](demo.gif)
 
 ## What happens
 
@@ -32,11 +32,11 @@ that against a fresh run ([make_demo.js](make_demo.js)). On 72 synthetic clips t
 
 ## Try it yourself
 
-**[Open the live page](https://peter-weiss-ai.github.io/drum-notation-player/)**, choose a file, and press
-Transcribe. Or run it locally from a clone:
+From a clone of the repository, start any static file server:
 
 ```
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8000/.
+Then open http://127.0.0.1:8000/, choose a file under **Practice with a recording**, and press **Transcribe**. Nothing
+to install, and the file never leaves your computer.
