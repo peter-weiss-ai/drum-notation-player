@@ -10,6 +10,8 @@ A web page for drum practice: it turns exercises written in a small text notatio
 
 The real page, captured in headless Chrome; the playback highlight was stepped through by script, since a headless browser plays no sound. The groove was rendered from the project's own drum samples, not a lesson recording.
 
+**[See it step by step →](docs/DEMO.md)**
+
 **Measured:** with the page's timer firing up to 40 ms late, all 4,000 test drags (a note with grace strokes just before it, the hardest to time) were queued before they had to sound, and on 72 synthetic clips the transcriber found 100% of kick, 94.5% of snare and 99.8% of hi-hat hits, with the tempo within 2% on all 72. Those are development numbers on clean, synthetic audio ([details and caveats](#how-well-transcription-works)).
 
 ## What it does
