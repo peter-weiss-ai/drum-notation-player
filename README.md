@@ -6,9 +6,9 @@ A web page for drum practice: it turns exercises written in a small text notatio
 
 **[▶ Try it live](https://peter-weiss-ai.github.io/drum-notation-player/)**: open a recording and press Transcribe, or type notation and press Play. It runs in the browser with nothing to install.
 
-![A recording becomes notation: a 6.8-second groove is transcribed at 84 bpm into draft text (kick, snare and hi-hat with accents and ghost notes), which is drawn as sheet music; below, notation typed by hand, with sticking and toms, drawn the same way](docs/demo.png)
+[![The page in use: a recording is opened and transcribed into notation, the draft is played back with each note lit as it sounds, one click makes a printable practice sheet, and notation typed by hand is drawn as you type, with a mistake shown by line and column](docs/demo.gif)](https://peter-weiss-ai.github.io/drum-notation-player/)
 
-The page's own transcriber and engraver made this: the groove was rendered from the project's drum samples, and a test checks the draft against a fresh run ([docs/make_demo.js](docs/make_demo.js)).
+The real page, captured in headless Chrome; the playback highlight was stepped through by script, since a headless browser plays no sound. The groove was rendered from the project's own drum samples, not a lesson recording.
 
 **Measured:** with the page's timer firing up to 40 ms late, all 4,000 test drags (a note with grace strokes just before it, the hardest to time) were queued before they had to sound, and on 72 synthetic clips the transcriber found 100% of kick, 94.5% of snare and 99.8% of hi-hat hits, with the tempo within 2% on all 72. Those are development numbers on clean, synthetic audio ([details and caveats](#how-well-transcription-works)).
 
@@ -24,13 +24,13 @@ The page's own transcriber and engraver made this: the groove was rendered from 
 
 ## Practice, worksheets and the skill
 
-[![The practice view after a transcription: a recording opened from the computer with an A-B loop from 0:00.4 to 0:05.9, the Transcribe button and its report (88 bpm detected, 2 bars), and beside it the editor holding the draft and its staff with accents and ghost notes](docs/practice.png)](https://peter-weiss-ai.github.io/drum-notation-player/)
+![A recording becomes notation: a 6.8-second groove is transcribed at 84 bpm into draft text (kick, snare and hi-hat with accents and ghost notes), which is drawn as sheet music; below, notation typed by hand, with sticking and toms, drawn the same way](docs/demo.png)
 
 1. **Pick a file.** Choose a video or audio file of a lesson you have the rights to use. It plays in the page from your computer (nothing is uploaded) at 50% to 100% speed with the pitch kept, and Set A and Set B loop a passage.
 2. **Transcribe.** The page decodes the file's sound in the browser (WAV, MP3, M4A and the sound of an MP4 video usually work), takes the A-B passage or the first minute, and writes a draft into the editor: kick, snare and hi-hat on a 16th-note grid, accents and ghost notes on the snare, and the detected tempo, which you can override. The player's tempo is set to match, so the draft can be played next to the recording and fixed by ear.
-3. **Make a practice sheet.** One click opens the draft as a printable worksheet, with the detected tempo as the goal and about 70% of it to start (88 bpm: start at 60).
+3. **Make a practice sheet.** One click opens the draft as a printable worksheet, with the detected tempo as the goal and about 70% of it to start (84 bpm: start at 56).
 
-The screenshot uses a groove synthesized from the project's own samples, not a real recording.
+Everything in the picture is the page's own output: the transcriber's draft of that groove and the engraver's staff, and a test checks the draft against a fresh run ([docs/make_demo.js](docs/make_demo.js)).
 
 - **Worksheets.** `worksheet.html` lays exercises out for printing: an editable title, then each exercise with its staff, sticking, counts, a short tip, and a start and goal tempo with a blank for today's best. Open it from a section's "Worksheet" link, from "Print as a worksheet" under the editor (lines such as `## Ghost notes (84 bpm)` split the text into exercises), or as `worksheet.html?set=<name>` for a file in `worksheets/`; [worksheets/example.json](worksheets/example.json) is a sample.
 - **Claude Code skill.** [skill/SKILL.md](skill/SKILL.md) turns an idea in plain words ("a two-bar groove with ghost notes on the e of 2"), or a lesson transcript or description you paste, into exercises in this notation. It saves them to `worksheets/<name>.json`, checks them with the page's own parser (`skill/check.js`), and its steps open the worksheet only once the check passes (the page itself shows any set). Claude doesn't watch or listen to the video: it works from what you tell it, or from a draft you transcribed and corrected in the page. Files in `worksheets/` other than the example are ignored by git, so lesson material stays on your computer. To use it, from the project folder: `mkdir -p .claude/skills/drum-worksheet && cp skill/SKILL.md .claude/skills/drum-worksheet/`, then start Claude Code there.
