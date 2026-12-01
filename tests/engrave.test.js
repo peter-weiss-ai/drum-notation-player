@@ -95,7 +95,7 @@ test("tuplet numbers sit at least 8 px from accent marks (" + tuplets.checked + 
   assert.ok(tuplets.moved > 0, "expected at least one number to have been moved off an accent");
 });
 
-test("a centred tuplet number that would hit an accent slides to a free note", () => {
+test("a centered tuplet number that would hit an accent slides to a free note", () => {
   const out = engraveText("R L> R> L R F / R L R L R L / R L R L R L / R L R L R L");
   const t = out.layout.lines[0].tuplets[0];
   assert.equal(t.moved, true);

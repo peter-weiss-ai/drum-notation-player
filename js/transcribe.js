@@ -37,7 +37,7 @@
   var DRUMS = ["bd", "sn", "hh"];
   /*
    * Band profiles (unit length): how each drum's level spreads over the 8 bands, measured on this
-   * project's own kick, snare and hi-hat at several strengths. The kick and snare change colour
+   * project's own kick, snare and hi-hat at several strengths. The kick and snare change color
    * as they ring, so each has one profile for the first 15 ms and one for after. Real kits differ.
    */
   var PROFILES = [
@@ -118,7 +118,7 @@
         for (var i = f * hop; i < (f + 1) * hop; i++) sum += y[i] * y[i];
         energy[f] = sum / hop;
       }
-      /* a 20 ms window centred on the frame: a 5 ms frame is shorter than one cycle of a kick */
+      /* a 20 ms window centered on the frame: a 5 ms frame is shorter than one cycle of a kick */
       var level = new Float32Array(frames);
       for (var f2 = 0; f2 < frames; f2++) {
         var e = 0, n = 0;

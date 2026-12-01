@@ -17,7 +17,7 @@
   var BGAP = 4.2;        // distance between beam levels
   var BT = 2.6;          // beam thickness
   var TUP_CLEAR = 9;     // how far a slid tuplet number keeps from any accent
-  var TUP_NEAR = 8;      // an accent closer than this to the centred number moves it
+  var TUP_NEAR = 8;      // an accent closer than this to the centered number moves it
 
   /* Height of each instrument, measured down from the top staff line. */
   var POS = { cr: -5, hh: -2.5, cb: -2.5, rd: 0, t1: 2.5, t2: 5, sn: 7.5, cs: 7.5, ft: 12.5, bd: 17.5, hf: 22.5 };
@@ -102,7 +102,7 @@
       out.push({ items: items, placed: placed, beats: beatsInfo, width: x });
     }
 
-    /* Tuplet numbers share the accent row. Centre each one over its notes; if an accent
+    /* Tuplet numbers share the accent row. Center each one over its notes; if an accent
        sits within TUP_NEAR px, slide it over the nearest unaccented note that keeps
        TUP_CLEAR px from every accent on the line; if there is none, lift it a row. */
     for (var l = 0; l < out.length; l++) {
