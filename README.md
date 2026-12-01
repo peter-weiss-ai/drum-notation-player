@@ -26,7 +26,7 @@ The real page, captured in headless Chrome; the playback highlight was stepped t
 
 ![A recording becomes notation: a 6.8-second groove is transcribed at 84 bpm into draft text (kick, snare and hi-hat with accents and ghost notes), which is drawn as sheet music; below, notation typed by hand, with sticking and toms, drawn the same way](docs/demo.png)
 
-1. **Pick a file.** Choose a video or audio file of a lesson you have the rights to use. It plays in the page from your computer (nothing is uploaded) at 50% to 100% speed with the pitch kept, and Set A and Set B loop a passage.
+1. **Pick a file.** Choose a video or audio file of a lesson. It plays in the page from your computer (nothing is uploaded) at 50% to 100% speed with the pitch kept, and Set A and Set B loop a passage.
 2. **Transcribe.** The page decodes the file's sound in the browser (WAV, MP3, M4A and the sound of an MP4 video usually work), takes the A-B passage or the first minute, and writes a draft into the editor: kick, snare and hi-hat on a 16th-note grid, accents and ghost notes on the snare, and the detected tempo, which you can override. The player's tempo is set to match, so the draft can be played next to the recording and fixed by ear.
 3. **Make a practice sheet.** One click opens the draft as a printable worksheet, with the detected tempo as the goal and about 70% of it to start (84 bpm: start at 56).
 
