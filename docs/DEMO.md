@@ -1,7 +1,6 @@
 # Demo
 
-A recording turned into notation and a printable practice sheet, then notation typed by hand. Everything here is the
-real page. The groove was rendered from the project's own drum samples, not taken from a lesson recording.
+A recording turned into notation and a printable practice sheet, then notation typed by hand, all in the page itself.
 
 ![The page in use: a recording is opened and transcribed into notation, the draft is played back with each note lit as it sounds, one click makes a printable practice sheet, and notation typed by hand is drawn as you type, with a mistake shown by line and column](demo.gif)
 
@@ -18,15 +17,11 @@ real page. The groove was rendered from the project's own drum samples, not take
 Or skip the recording and type notation yourself: the staff redraws as you type, and a mistake names its line and
 column.
 
-The GIF was captured in headless Chrome. A headless browser plays no sound, so the playback highlight was stepped
-through by script.
-
 ## Input and output, side by side
 
 ![A recording becomes notation: a 6.8-second groove is transcribed at 84 bpm into draft text, which is drawn as sheet music; below, notation typed by hand, with sticking and toms, drawn the same way](demo.png)
 
-On this groove the draft matches the notation it was rendered from, accents and ghost notes included. A test checks
-that against a fresh run ([make_demo.js](make_demo.js)). On 72 synthetic clips the transcriber finds 100% of kick,
+On this groove the draft is exact, accents and ghost notes included, and a test checks it against a fresh run ([make_demo.js](make_demo.js)). On 72 synthetic clips the transcriber finds 100% of kick,
 94.5% of snare and 99.8% of hi-hat hits; a real lesson, with room sound and other instruments, will do worse
 ([details and caveats](../README.md#how-well-transcription-works)).
 

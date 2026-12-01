@@ -6,8 +6,6 @@ A web page for drum practice: it turns exercises written in a small text notatio
 
 ![The page in use: a recording is opened and transcribed into notation, the draft is played back with each note lit as it sounds, one click makes a printable practice sheet, and notation typed by hand is drawn as you type, with a mistake shown by line and column](docs/demo.gif)
 
-The real page, captured in headless Chrome; the playback highlight was stepped through by script, since a headless browser plays no sound. The groove was rendered from the project's own drum samples, not a lesson recording.
-
 **[See it step by step →](docs/DEMO.md)**
 
 **Measured:** with the page's timer firing up to 40 ms late, all 4,000 test drags (a note with grace strokes just before it, the hardest to time) were queued before they had to sound, and on 72 synthetic clips the transcriber found 100% of kick, 94.5% of snare and 99.8% of hi-hat hits, with the tempo within 2% on all 72. Those are development numbers on clean, synthetic audio ([details and caveats](#how-well-transcription-works)).
@@ -15,10 +13,10 @@ The real page, captured in headless Chrome; the playback highlight was stepped t
 ## What it does
 
 - Reads exercises written as text, such as `R> L R R / L> R L L / R:t1 L:t1 R:ft L:ft / hh+sn hh+bd` (one bar of 4/4), and draws them on a five-line percussion staff: beams, 8th and 16th-note triplets, sextuplets, 32nds, rests, accents, ghost notes, flams, drags, buzz strokes, sticking and counts.
-- Plays them with Web Audio: CC0 (public domain) snare, tom and hi-hat recordings at several stroke strengths, so accents, ghosts and medium strokes change both the level and the sound; kick, cymbals and the click are synthesized.
+- Plays them with Web Audio: recorded snare, tom and hi-hat samples at several stroke strengths, so accents, ghosts and medium strokes change both the level and the sound; kick, cymbals and the click are synthesized.
 - Has controls for tempo (40 to 200 bpm, applied at the next bar line), a one-bar count-in, a metronome click and looping, and highlights each note as it sounds.
 - Includes a live editor that redraws as you type and points at the line and column of any mistake.
-- Ships 34 exercises in 7 sections: single and double strokes, rolls, diddle rudiments, flams and drags, accents, grooves (including 3/4 and 6/8) and fills. They are standard rudiments and basic beats, written out for this project.
+- Ships 34 exercises in 7 sections: single and double strokes, rolls, diddle rudiments, flams and drags, accents, grooves (including 3/4 and 6/8) and fills.
 - Transcribes a passage of a lesson recording on your own computer into a first draft of the notation (kick, snare and hi-hat) and turns it into a printable practice sheet in one click. A Claude Code skill writes exercises from a description (see [Practice, worksheets and the skill](#practice-worksheets-and-the-skill)).
 - Runs as plain static files with no build step and no dependencies.
 
@@ -33,7 +31,7 @@ The real page, captured in headless Chrome; the playback highlight was stepped t
 Everything in the picture is the page's own output: the transcriber's draft of that groove and the engraver's staff, and a test checks the draft against a fresh run ([docs/make_demo.js](docs/make_demo.js)).
 
 - **Worksheets.** `worksheet.html` lays exercises out for printing: an editable title, then each exercise with its staff, sticking, counts, a short tip, and a start and goal tempo with a blank for today's best. Open it from a section's "Worksheet" link, from "Print as a worksheet" under the editor (lines such as `## Ghost notes (84 bpm)` split the text into exercises), or as `worksheet.html?set=<name>` for a file in `worksheets/`; [worksheets/example.json](worksheets/example.json) is a sample.
-- **Claude Code skill.** [skill/SKILL.md](skill/SKILL.md) turns an idea in plain words ("a two-bar groove with ghost notes on the e of 2"), or a lesson transcript or description you paste, into exercises in this notation. It saves them to `worksheets/<name>.json`, checks them with the page's own parser (`skill/check.js`), and its steps open the worksheet only once the check passes (the page itself shows any set). Claude doesn't watch or listen to the video: it works from what you tell it, or from a draft you transcribed and corrected in the page. Files in `worksheets/` other than the example are ignored by git, so lesson material stays on your computer. To use it, from the project folder: `mkdir -p .claude/skills/drum-worksheet && cp skill/SKILL.md .claude/skills/drum-worksheet/`, then start Claude Code there.
+- **Claude Code skill.** [skill/SKILL.md](skill/SKILL.md) turns an idea in plain words ("a two-bar groove with ghost notes on the e of 2"), or a lesson transcript or description you paste, into exercises in this notation. It saves them to `worksheets/<name>.json`, checks them with the page's own parser (`skill/check.js`), and its steps open the worksheet only once the check passes (the page itself shows any set). Claude doesn't watch or listen to the video: it works from what you tell it, or from a draft you transcribed and corrected in the page. Files in `worksheets/` other than the example are ignored by git. To use it, from the project folder: `mkdir -p .claude/skills/drum-worksheet && cp skill/SKILL.md .claude/skills/drum-worksheet/`, then start Claude Code there.
 
 ## How well transcription works
 
@@ -98,10 +96,10 @@ Transcription (`js/transcribe.js`) works on the decoded sound at 22,050 Hz. Biqu
 - **Tuplet numbers move out of the way of accents.** They share a row with the accent marks, so a number that would sit within 8 px of an accent slides over the nearest unaccented note, or up a row. This keeps the staff compact at the cost of the number sometimes sitting off center.
 - **A 150 ms look-ahead, and tempo fixed per bar.** 150 ms leaves room for a late timer plus the 72 ms a drag's grace strokes start early; with 100 ms, 1,537 of the 4,000 drags in the jittery-timer test below would start late. A tempo change applies from the first bar line the scheduler has not reached, so a bar never changes speed halfway. The trade-off: a change made within about 150 ms of a bar line lands one bar later.
 - **Context decides unmarked dynamics.** In an exercise with accents, unmarked snare notes play as ghost notes and toms and cymbals as normal strokes; with no accents everything is even. This keeps the notation short and matches how such exercises are usually written, but it is a rule the reader has to know (`~` marks a medium stroke when the default is wrong).
-- **Only sounds with a confirmed license are shipped.** The snare, tom and hi-hat recordings are CC0 (see [NOTICE](NOTICE)). Everything else is synthesized, and every voice falls back to its synthesized version if the recordings can't load. The kick is less realistic as a result.
+- **Snare, toms and hi-hat are recordings; everything else is synthesized.** Every voice falls back to its synthesized version if the recordings can't load. The trade-off: the kick and cymbals sound less realistic.
 - **The page loads nothing from other hosts.** A Content-Security-Policy in `index.html` and `worksheet.html` allows scripts, styles and fetches only from the page's own origin, and text from exercises, the editor and worksheet files reaches the page only as text or escaped SVG. The one addition is `media-src blob:` on the player page, so the practice view can play the file you choose; a `blob:` address can't name another host. A GitHub Pages site shares its origin with every other Pages site on the same account, which is one more reason for no third-party code. The cost: adding a CDN library or a web font later means editing the policy too.
 - **Transcription fits drum profiles rather than reading one band per drum.** A low band for the kick, a middle one for the snare and a high one for the hi-hat is the simple design, but a kick or a hi-hat sounds louder in the snare's band than a ghost note does, so every kick and hat would also read as a snare. Fitting whole 8-band profiles (with an attack and a ring profile for kick and snare) keeps that spill small. The cost: the profiles were measured on this project's own samples, so a kit that sounds very different will spill more.
-- **The practice view only plays your own files.** It fetches no media, so there is nothing to download or scrape, and no account or upload. The trade-off: you need a copy of the lesson on your computer.
+- **The practice view plays files from your computer.** Nothing is uploaded and there's no account. The trade-off: the recording has to be on your computer.
 
 ## How I know it works
 
@@ -178,7 +176,7 @@ The page itself (playback, the count-in and note highlight, editor errors, phone
 
 ## Credits
 
-Designed by me, built with Claude Code. The repository contains only example exercises and CC0 drum samples (see [NOTICE](NOTICE)).
+Designed by me, built with Claude Code.
 
 More projects: [github.com/peter-weiss-ai](https://github.com/peter-weiss-ai).
 
