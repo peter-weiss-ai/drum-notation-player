@@ -31,7 +31,7 @@ A web page for drum practice: it turns exercises written in a small text notatio
 The screenshot uses a groove synthesized from the project's own samples, not a real recording.
 
 - **Worksheets.** `worksheet.html` lays exercises out for printing: an editable title, then each exercise with its staff, sticking, counts, a short tip, and a start and goal tempo with a blank for today's best. Open it from a section's "Worksheet" link, from "Print as a worksheet" under the editor (lines such as `## Ghost notes (84 bpm)` split the text into exercises), or as `worksheet.html?set=<name>` for a file in `worksheets/`; [worksheets/example.json](worksheets/example.json) is a sample.
-- **Claude Code skill.** [skill/SKILL.md](skill/SKILL.md) turns an idea in plain words ("a two-bar groove with ghost notes on the e of 2"), or a lesson transcript or description you paste, into exercises in this notation. It saves them to `worksheets/<name>.json`, checks them with the page's own parser (`skill/check.js`), and opens the worksheet only once the check passes. Claude doesn't watch or listen to the video: it works from what you tell it, or from a draft you transcribed and corrected in the page. Files in `worksheets/` other than the example are ignored by git, so lesson material stays on your computer. To use it, from the project folder: `mkdir -p .claude/skills/drum-worksheet && cp skill/SKILL.md .claude/skills/drum-worksheet/`, then start Claude Code there.
+- **Claude Code skill.** [skill/SKILL.md](skill/SKILL.md) turns an idea in plain words ("a two-bar groove with ghost notes on the e of 2"), or a lesson transcript or description you paste, into exercises in this notation. It saves them to `worksheets/<name>.json`, checks them with the page's own parser (`skill/check.js`), and its steps open the worksheet only once the check passes (the page itself shows any set). Claude doesn't watch or listen to the video: it works from what you tell it, or from a draft you transcribed and corrected in the page. Files in `worksheets/` other than the example are ignored by git, so lesson material stays on your computer. To use it, from the project folder: `mkdir -p .claude/skills/drum-worksheet && cp skill/SKILL.md .claude/skills/drum-worksheet/`, then start Claude Code there.
 
 ## How well transcription works
 
@@ -103,7 +103,7 @@ Transcription (`js/transcribe.js`) works on the decoded sound at 22,050 Hz. Biqu
 
 ## How I know it works
 
-67 tests in `tests/` cover the parser, the engraver, the scheduler, the kit, the practice view, the transcriber and its round trip, worksheets and the skill's checks, and the pages' security policy and CI settings. CI runs them with Node's built-in test runner on Node 22 and 24 (see [.github/workflows/tests.yml](.github/workflows/tests.yml)):
+68 tests in `tests/` cover the parser, the engraver, the scheduler, the kit, the practice view, the transcriber and its round trip, worksheets and the skill's checks, and the pages' security policy and CI settings. CI runs them with Node's built-in test runner on Node 22 and 24 (see [.github/workflows/tests.yml](.github/workflows/tests.yml)):
 
 ```
 node --test tests/*.test.js
@@ -123,14 +123,14 @@ ok 20 - every exercise line sums to whole bars on the 1/24-beat grid (34 exercis
 ok 25 - malformed notation gives a clear error naming the line and column
 ok 29 - each page's Content-Security-Policy allows only its own files (and, for the practice view, a file the user opens)
 ok 37 - at half speed with a frame every 16 ms, a 2.5 s loop overshoots B by at most one frame (11 loops in 60 s)
-ok 45 - a tempo change inside the look-ahead window waits for the bar after
-ok 53 - a drag's first grace stroke is queued before it sounds, even with a timer up to 40 ms late (4000 drags, 0 late; 1537 late with a 100 ms look-ahead)
-ok 58 - round trip on 72 synthetic clips: hits found per drum (precision/recall bd 98.6/100, sn 100/94.5, hh 100/99.8)
-ok 59 - round trip: the tempo is within 2% (72 of 72) and 54 drafts are exactly right; every draft is valid notation
-ok 65 - one staff size fits the widest line on the paper (every exercise section, the example and a long line)
-ok 67 - the skill's example worksheet passes the same checks, and the skill runs the checker before opening
-# tests 67
-# pass 67
+ok 46 - a tempo change inside the look-ahead window waits for the bar after
+ok 54 - a drag's first grace stroke is queued before it sounds, even with a timer up to 40 ms late (4000 drags, 0 late; 1537 late with a 100 ms look-ahead)
+ok 59 - round trip on 72 synthetic clips: hits found per drum (precision/recall bd 98.6/100, sn 100/94.5, hh 100/99.8)
+ok 60 - round trip: the tempo is within 2% (72 of 72) and 54 drafts are exactly right; every draft is valid notation
+ok 66 - one staff size fits the widest line on the paper (every exercise section, the example and a long line)
+ok 68 - the skill's example worksheet passes the same checks, and the skill runs the checker before opening
+# tests 68
+# pass 68
 # fail 0
 ```
 
@@ -140,9 +140,9 @@ What the tests check:
 - **Engraving:** every exercise produces well-formed SVG; every sounding note is drawn exactly once; every tuplet is drawn, and none is within 8 px of an accent; beams, flags, grace notes, buzz marks, counts, repeat signs and label escaping.
 - **Scheduling:** with a fake clock ticking every 25 ms, the expected strokes arrive in the expected window, with and without the count-in; looping, click, swing, stop, tempo changes at the next bar line, and a full pass of every exercise ending on time. A seeded, jittery clock plays ten simulated minutes of drags and checks that every first grace stroke is queued before it has to sound.
 - **Kit:** layer and round-robin choice by velocity, every voice sounding with no recordings loaded, grace-note and buzz timing, and loading with failed and successful fetches (using a fake Web Audio context).
-- **Practice view:** speed stays from 50% to 100% on 5% steps; loop points stay inside the recording and in order, and no loop is shorter than 0.2 s; a simulated minute at half speed overshoots B by at most one frame.
+- **Practice view:** speed stays from 50% to 100% on 5% steps; loop points stay inside the recording and in order, and no loop is shorter than 0.2 s; a simulated minute at half speed overshoots B by at most one frame; transcription refuses a file over 500 MB or 20 minutes and waits while its length is unknown.
 - **Transcription:** a grid of hits becomes notation the parser reads; the grid fit corrects a tempo guess 3% off over 16 bars; silence, noise and a single hit give no draft; a draft's tempo carries to the worksheet, which starts at about 70% of it. The round trip above runs in two settings with floors on each drum's precision and recall, on ghost-note recall and dynamics, on tempo and on exact drafts, and every draft must parse.
-- **Worksheets and the skill:** the example worksheet and every section of the exercises pass the checks; 15 malformed worksheet files are each refused with a reason; one staff size fits the widest line on the paper; the JSON example in `skill/SKILL.md` passes the same checks and the skill runs the checker before it opens a worksheet.
+- **Worksheets and the skill:** the example worksheet and every section of the exercises pass the checks; 15 malformed worksheet files are each refused with a reason; one staff size fits the widest line on the paper; a heading with 200,000 spaces splits in well under a second; the JSON example in `skill/SKILL.md` passes the same checks and the skill runs the checker before it opens a worksheet.
 - **Pages and CI:** both pages set a Content-Security-Policy that allows only the page's own origin (plus `blob:` media for the practice view) before the first script or stylesheet, and have no inline scripts, styles or event handlers; the workflow has a read-only token, does not leave it in the checkout, and has a time limit.
 
 The page itself (playback, the count-in and note highlight, editor errors, phone width, dark mode) was checked by hand in a Chromium-based browser. The practice view, printing and transcription in the page were checked in headless Chrome with generated WAV and M4A files: the A-B passage, the draft in the editor, the practice sheet (start 60, goal 88), the message for a file the browser can't decode, and no console errors. Decoding the sound of a real MP4 video was not tested.

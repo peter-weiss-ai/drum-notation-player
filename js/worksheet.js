@@ -149,11 +149,13 @@
       exercises.push(cur);
     }
     String(text || "").split(/\r\n|\r|\n/).forEach(function (line) {
-      var h = /^\s*##(?!#)\s*(.*?)\s*$/.exec(line);
+      /* trim first and keep \s* runs apart, so a long run of spaces stays linear */
+      var h = /^##(?!#)([\s\S]*)$/.exec(line.trim());
       if (h) {
-        var m = /^(.*?)\s*\(\s*(\d{1,3})\s*bpm\s*\)$/i.exec(h[1]);
-        var title = (m ? m[1] : h[1]).slice(0, LIMITS.title);
-        start(title || "Exercise " + (exercises.length + 1), m ? clampBpm(m[2]) : fallback);
+        var head = h[1].trim();
+        var m = /\(\s*(\d{1,3})\s*bpm\s*\)$/i.exec(head);
+        var title = (m ? head.slice(0, m.index).trim() : head).slice(0, LIMITS.title);
+        start(title || "Exercise " + (exercises.length + 1), m ? clampBpm(m[1]) : fallback);
         return;
       }
       if (!line.trim()) return;

@@ -13,9 +13,7 @@
   var Transcribe = window.DrumTranscribe;
 
   var PAD_KEY = "drum-notation-player:pad";
-  var MAX_DECODE_BYTES = 500 * 1024 * 1024;   // the whole file is read into memory to decode its sound
   var MAX_SECONDS = 60;                       // with no A-B loop, the start of the recording is transcribed
-  var MAX_DECODE_MINUTES = 20;                // the whole sound track is decoded before any trimming
   var EDITOR = "(editor)";   // the editor's key among the exercises; exercise ids never contain brackets
   var PAD_DEFAULT = [
     "# Try the notation. Bars split with |, beats with /, notes with spaces.",
@@ -496,14 +494,23 @@
       decoded.promise.catch(function () { if (decoded.file === mine) decoded.file = null; });
       return decoded.promise;
     }
+    function tooLong() {
+      txStatus("This recording is over " + Practice.MAX_DECODE_MINUTES + " minutes, too long to read into memory here. A shorter clip of the passage you want will work.", true);
+    }
     function transcribe() {
       if (!file) return;
-      if (file.size > MAX_DECODE_BYTES) {
+      /* until the length is known, a long file would be decoded whole, so wait for it */
+      var limit = Practice.decodeCheck(file.size, media.duration, !!media.error);
+      if (limit === "bytes") {
         txStatus("This file is over 500 MB, too big to read into memory here. A shorter clip, or the sound alone, will work.", true);
         return;
       }
-      if (isFinite(media.duration) && media.duration > MAX_DECODE_MINUTES * 60) {
-        txStatus("This recording is over " + MAX_DECODE_MINUTES + " minutes, too long to read into memory here. A shorter clip of the passage you want will work.", true);
+      if (limit === "wait") {
+        txStatus("Still reading the file's length. Try again in a moment.");
+        return;
+      }
+      if (limit === "minutes") {
+        tooLong();
         return;
       }
       var btn = $("#tx-run");
@@ -512,6 +519,11 @@
       txStatus("Reading the sound...");
       decodeFile().then(function (buf) {
         if (file !== mine) return;          // another file was opened meanwhile
+        if (Practice.decodeCheck(0, buf.duration, false) === "minutes") {
+          decoded.file = decoded.promise = null;   // don't keep the long sound in memory
+          tooLong();
+          return;
+        }
         txStatus("Transcribing...");
         return new Promise(function (resolve) { setTimeout(resolve, 30); }).then(function () { draft(buf); });
       }, function () {

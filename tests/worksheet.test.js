@@ -128,6 +128,14 @@ test("the editor's text splits into exercises at ## headings, with tempos", () =
   assert.equal(W.splitExercises("R L R L / R L R L / R L R L / R L R L", "abc").exercises[0].tempo, 72, "an unreadable tempo falls back to 72");
   assert.deepEqual(W.splitExercises("# just a comment", 80).exercises, []);
   assert.equal(W.splitExercises(new Array(20).fill("## X\nR / L / R / L").join("\n"), 80).exercises.length, W.MAX_EXERCISES);
+  // long runs of spaces in a heading take linear time (they took seconds when the regex was quadratic)
+  const spaces = " ".repeat(200000);
+  const started = Date.now();
+  const long = W.splitExercises(["## a" + spaces + "b", "##" + spaces + "c" + spaces + "(90 bpm)" + spaces, "## d (" + spaces + "x", "R / L / R / L"].join("\n"), 80);
+  assert.ok(Date.now() - started < 1000, "splitting took " + (Date.now() - started) + " ms");
+  assert.equal(long.exercises.length, 1);
+  assert.equal(long.exercises[0].title.slice(0, 3), "d (");
+  assert.equal(W.splitExercises("##" + spaces + "c" + spaces + "(90 bpm)" + spaces + "\nR / L / R / L", 80).exercises[0].tempo, 90);
 });
 
 test("the skill's example worksheet passes the same checks, and the skill runs the checker before opening", () => {

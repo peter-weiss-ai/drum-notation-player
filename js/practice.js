@@ -1,6 +1,6 @@
 /*
- * practice.js - the rules behind the practice view: playback speed and A-B loop points
- * for a recording the user opens from their own computer.
+ * practice.js - the rules behind the practice view: playback speed, A-B loop points and the
+ * size limits for transcribing a recording the user opens from their own computer.
  *
  * Pure functions only; app.js connects them to the page's <video> element. Times are in
  * seconds of the recording, so a loop stays put whatever the playback speed.
@@ -17,6 +17,8 @@
   var MAX_SPEED = 1;
   var SPEED_STEP = 0.05;
   var MIN_LOOP = 0.2;      // seconds; a shorter A-B loop would just stutter
+  var MAX_DECODE_BYTES = 500 * 1024 * 1024;   // Transcribe reads the whole file into memory to decode its sound
+  var MAX_DECODE_MINUTES = 20;                // and decodes the whole sound track before any trimming
 
   function round2(x) { return Math.round(x * 100) / 100; }
 
@@ -94,6 +96,19 @@
     return { left: round2(left), width: round2(right - left) };
   }
 
+  /*
+   * Whether Transcribe may decode a file: "bytes" or "minutes" when it is over a limit, "wait"
+   * while the player is still reading its length (duration NaN), or "" to go ahead. When the
+   * player can't play the file (failed), no length will come, so only the size counts; app.js
+   * checks the decoded sound's length again.
+   */
+  function decodeCheck(bytes, duration, failed) {
+    if (bytes > MAX_DECODE_BYTES) return "bytes";
+    if (!failed && typeof duration === "number" && isNaN(duration)) return "wait";
+    if (isFinite(duration) && duration > MAX_DECODE_MINUTES * 60) return "minutes";
+    return "";
+  }
+
   /* 65.25 -> "1:05.2"; null -> "-" */
   function formatTime(t) {
     if (typeof t !== "number" || !isFinite(t)) return "-";
@@ -108,6 +123,8 @@
     MAX_SPEED: MAX_SPEED,
     SPEED_STEP: SPEED_STEP,
     MIN_LOOP: MIN_LOOP,
+    MAX_DECODE_BYTES: MAX_DECODE_BYTES,
+    MAX_DECODE_MINUTES: MAX_DECODE_MINUTES,
     clampSpeed: clampSpeed,
     speedLabel: speedLabel,
     clampTime: clampTime,
@@ -115,6 +132,7 @@
     loopTarget: loopTarget,
     playFrom: playFrom,
     loopRegion: loopRegion,
-    formatTime: formatTime
+    formatTime: formatTime,
+    decodeCheck: decodeCheck
   };
 });

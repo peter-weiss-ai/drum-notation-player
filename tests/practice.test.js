@@ -125,3 +125,15 @@ test("the loop bar and time labels", () => {
   assert.equal(P.formatTime(600), "10:00.0");
   assert.equal(P.formatTime(null), "-");
 });
+
+test("transcription refuses files over 500 MB or 20 minutes, and waits for the length", () => {
+  const MB = 1024 * 1024;
+  assert.equal(P.decodeCheck(10 * MB, 180, false), "");
+  assert.equal(P.decodeCheck(501 * MB, 180, false), "bytes");
+  assert.equal(P.decodeCheck(10 * MB, 21 * 60, false), "minutes");
+  assert.equal(P.decodeCheck(10 * MB, NaN, false), "wait", "a long file would be decoded whole before its length is known");
+  assert.equal(P.decodeCheck(10 * MB, NaN, true), "", "a file the player can't play gets no length: the size limit and the decoded length guard it");
+  assert.equal(P.decodeCheck(501 * MB, NaN, true), "bytes");
+  assert.equal(P.decodeCheck(10 * MB, Infinity, false), "", "a stream-like file has no length to check before decoding");
+  assert.equal(P.decodeCheck(0, 20 * 60 + 1, false), "minutes", "the decoded sound's length is checked too");
+});
