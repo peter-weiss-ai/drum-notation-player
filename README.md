@@ -4,9 +4,11 @@ A web page for drum practice: it turns exercises written in a small text notatio
 
 [![tests](https://github.com/peter-weiss-ai/drum-notation-player/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/drum-notation-player/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Node 22 | 24](https://img.shields.io/badge/node-22%20%7C%2024-339933.svg)](.github/workflows/tests.yml)
 
-**[▶ Try it live](https://peter-weiss-ai.github.io/drum-notation-player/)**: pick an exercise and press Play; it runs in the browser with nothing to install.
+**[▶ Try it live](https://peter-weiss-ai.github.io/drum-notation-player/)**: open a recording and press Transcribe, or type notation and press Play. It runs in the browser with nothing to install.
 
-[![The player: play, tempo, count-in, click and loop controls above three accent exercises, with sticking and counts under the notes and the triplet and sextuplet numbers moved clear of the accent marks](docs/player.png)](https://peter-weiss-ai.github.io/drum-notation-player/)
+![A recording becomes notation: a 6.8-second groove is transcribed at 84 bpm into draft text (kick, snare and hi-hat with accents and ghost notes), which is drawn as sheet music; below, notation typed by hand, with sticking and toms, drawn the same way](docs/demo.png)
+
+The page's own transcriber and engraver made this: the groove was rendered from the project's drum samples, and a test checks the draft against a fresh run ([docs/make_demo.js](docs/make_demo.js)).
 
 **Measured:** with the page's timer firing up to 40 ms late, all 4,000 test drags (a note with grace strokes just before it, the hardest to time) were queued before they had to sound, and on 72 synthetic clips the transcriber found 100% of kick, 94.5% of snare and 99.8% of hi-hat hits, with the tempo within 2% on all 72. Those are development numbers on clean, synthetic audio ([details and caveats](#how-well-transcription-works)).
 
@@ -103,7 +105,7 @@ Transcription (`js/transcribe.js`) works on the decoded sound at 22,050 Hz. Biqu
 
 ## How I know it works
 
-68 tests in `tests/` cover the parser, the engraver, the scheduler, the kit, the practice view, the transcriber and its round trip, worksheets and the skill's checks, and the pages' security policy and CI settings. CI runs them with Node's built-in test runner on Node 22 and 24 (see [.github/workflows/tests.yml](.github/workflows/tests.yml)):
+69 tests in `tests/` cover the parser, the engraver, the scheduler, the kit, the practice view, the transcriber and its round trip, the demo picture's data, worksheets and the skill's checks, and the pages' security policy and CI settings. CI runs them with Node's built-in test runner on Node 22 and 24 (see [.github/workflows/tests.yml](.github/workflows/tests.yml)):
 
 ```
 node --test tests/*.test.js
@@ -129,8 +131,8 @@ ok 59 - round trip on 72 synthetic clips: hits found per drum (precision/recall 
 ok 60 - round trip: the tempo is within 2% (72 of 72) and 54 drafts are exactly right; every draft is valid notation
 ok 66 - one staff size fits the widest line on the paper (every exercise section, the example and a long line)
 ok 68 - the skill's example worksheet passes the same checks, and the skill runs the checker before opening
-# tests 68
-# pass 68
+# tests 69
+# pass 69
 # fail 0
 ```
 
@@ -142,6 +144,7 @@ What the tests check:
 - **Kit:** layer and round-robin choice by velocity, every voice sounding with no recordings loaded, grace-note and buzz timing, and loading with failed and successful fetches (using a fake Web Audio context).
 - **Practice view:** speed stays from 50% to 100% on 5% steps; loop points stay inside the recording and in order, and no loop is shorter than 0.2 s; a simulated minute at half speed overshoots B by at most one frame; transcription refuses a file over 500 MB or 20 minutes and waits while its length is unknown.
 - **Transcription:** a grid of hits becomes notation the parser reads; the grid fit corrects a tempo guess 3% off over 16 bars; silence, noise and a single hit give no draft; a draft's tempo carries to the worksheet, which starts at about 70% of it. The round trip above runs in two settings with floors on each drum's precision and recall, on ghost-note recall and dynamics, on tempo and on exact drafts, and every draft must parse.
+- **Demo picture:** the draft in `docs/demo.png` is what the transcriber writes today for the seeded groove, and it plays the same hits, accents and ghost notes as the notation the groove was rendered from.
 - **Worksheets and the skill:** the example worksheet and every section of the exercises pass the checks; 15 malformed worksheet files are each refused with a reason; one staff size fits the widest line on the paper; a heading with 200,000 spaces splits in well under a second; the JSON example in `skill/SKILL.md` passes the same checks and the skill runs the checker before it opens a worksheet.
 - **Pages and CI:** both pages set a Content-Security-Policy that allows only the page's own origin (plus `blob:` media for the practice view) before the first script or stylesheet, and have no inline scripts, styles or event handlers; the workflow has a read-only token, does not leave it in the checkout, and has a time limit.
 
